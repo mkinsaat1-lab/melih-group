@@ -1,12 +1,396 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MELİH GROUP">
 <meta name="theme-color" content="#142337">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="manifest" href="manifest.json"><title>MELİH GROUP</title><style>body{font:16px system-ui;background:#f2f4f7;margin:12px;color:#142337}header,.big{background:#142337;color:#e2bf75;border-radius:12px;padding:18px;text-align:center}button,input,select{font:inherit;padding:12px;border:1px solid #ccd2da;border-radius:8px;box-sizing:border-box}button{cursor:pointer;background:white;color:#142337} .big{display:block;width:100%;margin:12px 0;text-align:left;font-weight:bold;font-size:19px}small{display:block}section{background:white;padding:12px;border-radius:12px;margin:10px 0}input,select{width:100%;margin:5px 0} .row{display:flex;gap:5px;flex-wrap:wrap}.row button{flex:1} .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.cards section{padding:6px;text-align:center;font-size:12px;overflow-wrap:anywhere}.cards h4{color:white;padding:10px 2px;margin:0;min-height:42px}.cards button{font-size:12px;padding:8px 2px;width:100%} .red{color:#b91c1c}.green{color:#167344}nav{display:flex;gap:4px}nav button{flex:1;font-size:12px;padding:10px 3px} body{padding-bottom:env(safe-area-inset-bottom,0px);overflow-wrap:anywhere}
-input,select,button{max-width:100%;min-width:0}
-input[type=date]{min-height:46px}
-@media print{.big{color:#142337;background:white;border:1px solid #ccd2da}button:not(.big),nav,form,.noprint{display:none!important}body{background:white}section{break-inside:avoid} @page{size:A4;margin:12mm}}</style><header><h2 style="margin:0">MELİH GROUP</h2><small>ORTAKLIK VE FİNANS YÖNETİMİ</small></header><main id="app"></main><nav><button onclick="go('home')">Ana ekran</button><button onclick="go('sites')">Şantiyeler</button><button onclick="go('due')">Vadeler</button><button onclick="go('settings')">Ayarlar</button></nav><script>
-const P=['MELİH GROUP','ÇETİNKAYA MİMARLIK','KAPLAN İNŞAAT'], W=[.25,.25,.5], C=['#173c73','#69419b','#a65320'];const key='melih-v1';let db;try{db=JSON.parse(localStorage.getItem(key))}catch{};db=db||{sites:[{id:1,name:'Yeni şantiye'}],active:1,records:[]};let page='home',partner=0,edit=null,selected=null;const app=document.getElementById('app'), money=n=>Number(n).toLocaleString('tr-TR')+' TL', esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}, fmt=s=>s?s.split('-').reverse().join('.'):'';function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch(e){alert('Kayıt yapılamadı! Yedek alın.');return false}}function go(p,i=0){page=p;partner=i;edit=null;selected=null;render()}function rows(t,i){return db.records.filter(r=>r.site===db.active&&r.type===t&&(i===undefined||r.partner===i))}function sum(t,i){return rows(t,i).reduce((a,r)=>a+r.amount,0)}function site(){return db.sites.find(s=>s.id===db.active)}function printReport(){window.print()}function render(){let h='';let cap=sum('capital'),sales=sum('sale');if(page==='home'){h=`<button class="big" onclick="go('sites')">AKTİF ŞANTİYE<br>${esc(site()?.name)}</button><button class="big" onclick="go('capital')">SERMAYE YÖNETİMİ<br>${money(cap)}</button><button class="big" onclick="go('sales')">GAYRİMENKUL SATIŞLARI<br>${money(sales)}</button><button onclick="printReport()">Ana Sayfayı PDF Paylaş</button>`}else if(page==='capital'||page==='sales'){let is=page==='capital',total=is?cap:sales;h=`<section><b>${is?'TOPLAM SERMAYE':'TOPLAM GAYRİMENKUL SATIŞLARI'}</b><h2>${money(total)}</h2></section><div class="cards">`+P.map((p,i)=>{let a=sum(is?'capital':'received',i),b=total*W[i],d=a-b;return `<section><h4 style="background:${C[i]}">${p}<br>%${W[i]*100}</h4><p>${is?'Verilen sermaye':'Hak edişi'}<br><b>${money(is?a:b)}</b></p><p>${is?'Sermaye payı':'Alınan'}<br>${money(is?b:a)}</p><p class="${is?(d<0?'red':d>0?'green':''):'red'}">${is?(d<0?'EKSİK':d>0?'FAZLA':'EŞİT')+' SERMAYE':'Kalan alacağı'}<br>${money(is?Math.abs(d):b-a)}</p><button onclick="go('${is?'capitalDetail':'received'}',${i})">${is?'İşlemler':'Ekle / Hareketler'}</button></section>`}).join('')+'</div>';if(!is)h+=`<section>Tahsilat: ${money(sum('collection'))}<br>Kalan bakiye: ${money(sales-sum('collection'))}<div class="row"><button onclick="go('sale')">Satış Ekle</button><button onclick="go('collection')">Tahsilat</button></div></section>`;h+='<button onclick="printReport()">PDF Paylaş</button>'}else if(page==='sites'){h='<section><h3>Şantiyeler</h3>'+db.sites.map(s=>`<p><button onclick="db.active=${s.id};save();render()">${s.id===db.active?'✓ ':''}${esc(s.name)}</button></p>`).join('')+'<div class="row"><button onclick="siteAction(0)">Ekle</button><button onclick="siteAction(1)">Düzelt</button><button onclick="siteAction(2)">Sil</button></div></section>'}else if(page==='settings'){h='<section><h3>Ayarlar</h3><button onclick="backup()">Yedekle</button><p>Yedekten geri yükle</p><input type="file" accept=".json" onchange="restore(this)"><p>Veriler yalnızca bu cihazda saklanır.</p></section>'}else if(page==='due'){h='<section><h3>Vadeli evraklar</h3>'+db.records.filter(r=>r.site===db.active&&r.kind==='Evrak').sort((a,b)=>a.due.localeCompare(b.due)).map(r=>`<p>${fmt(r.due)} · ${esc(r.desc)} · ${money(r.amount)} ${r.paid?'Ödendi':r.due<=today()?'Vadesi geldi/geçti':''}<button onclick="paid(${r.id})">${r.paid?'Geri al':'Ödendi'}</button></p>`).join('')+'</section>'}else{let t=page==='capitalDetail'?'capital':page, scoped=['capital','received'].includes(t), list=rows(t,scoped?partner:undefined),r=edit===null?{}:db.records.find(x=>x.id===edit)||{};h=`<section><h3>${scoped?P[partner]+' – ':''}${({capital:'Sermaye işlemleri',received:'Satıştan alınan',sale:'Satışlar',collection:'Tahsilatlar'})[t]}</h3><form onsubmit="submitRecord(event,'${t}')">${!scoped?`<label>İşlemi yapan ortak</label><select name="partner">${P.map((p,i)=>`<option value="${i}" ${r.partner===i?'selected':''}>${p}</option>`).join('')}</select>`:''}${t==='sale'?`<input name="unit" placeholder="Bağımsız bölüm" required value="${esc(r.unit)}"><input name="customer" placeholder="Müşteri adı" required value="${esc(r.customer)}"><input name="phone" placeholder="Telefon" value="${esc(r.phone)}">`:t==='collection'?`<label>Satış kaydı</label><select name="saleId" required>${rows('sale').map(s=>`<option value="${s.id}" ${r.saleId===s.id?'selected':''}>${esc(s.unit)} – ${esc(s.customer)}</option>`).join('')}</select>`:''}<select name="kind" onchange="this.form.due.hidden=this.value!=='Evrak';this.form.due.required=this.value==='Evrak'" ${t==='sale'?'hidden':''}><option ${r.kind==='Nakit'?'selected':''}>Nakit</option><option ${r.kind==='Evrak'?'selected':''}>Evrak</option></select><label>Tarih</label><input type="date" name="date" required value="${r.date||today()}"><input name="desc" placeholder="Açıklama" value="${esc(r.desc)}"><input name="amount" inputmode="numeric" required placeholder="Tutar (TL)" value="${r.amount?r.amount.toLocaleString('tr-TR'):''}" oninput="this.value=this.value.replace(/[^0-9]/g,'').replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.')"><input type="date" name="due" ${r.kind==='Evrak'?'required':'hidden'} value="${r.due||''}"><button type="submit">Kaydet</button></form></section><section><h3>Hesap hareketleri</h3><input class="noprint" placeholder="Ara" oninput="filterRows(this.value)"><div class="row noprint"><input type="date" id="from" onchange="filterRows('')"><input type="date" id="to" onchange="filterRows('')"></div><div id="records">${list.map(x=>`<p data-date="${x.date}" class="record"><label><input style="width:auto" type="radio" name="record" onchange="selected=${x.id}" ${selected===x.id?'checked':''}> ${fmt(x.date)} · ${esc(x.desc||x.customer||'İşlem')} · ${esc(x.kind)} ${fmt(x.due)}<br><b>${money(x.amount)}</b></label></p>`).join('')}</div><b>Toplam: ${money(list.reduce((a,x)=>a+x.amount,0))}</b><div class="row"><button onclick="changeRecord()">Düzelt</button><button onclick="deleteRecord()">Sil</button><button onclick="printReport()">PDF Paylaş</button>${t==='collection'?'<button onclick="receipt()">Makbuz</button>':''}</div></section>`}app.innerHTML=h;}
-function submitRecord(e,t){e.preventDefault();let f=Object.fromEntries(new FormData(e.target)),amount=Number(f.amount.replace(/\D/g,''));if(!Number.isSafeInteger(amount)||amount<=0)return alert('Geçerli tutar girin');let r={...f,amount,site:db.active,type:t,partner:['capital','received'].includes(t)?partner:Number(f.partner),saleId:Number(f.saleId)||null,id:edit??Date.now(),due:f.kind==='Evrak'?f.due:'',paid:false};if(t==='collection'){let s=db.records.find(x=>x.id===r.saleId&&x.type==='sale');if(!s||rows('collection').filter(x=>x.saleId===s.id&&x.id!==edit).reduce((a,x)=>a+x.amount,0)+amount>s.amount)return alert('Satış bedeli aşılıyor veya satış yok')}if(t==='sale'&&edit!==null&&rows('collection').filter(x=>x.saleId===edit).reduce((a,x)=>a+x.amount,0)>amount)return alert('Tahsilat toplamından düşük olamaz');if(db.records.some(x=>x.id!==edit&&x.site===r.site&&x.type===t&&x.partner===r.partner&&x.date===r.date&&x.amount===amount&&x.desc===r.desc&&x.saleId===r.saleId&&x.unit===r.unit))return alert('Aynı kayıt mevcut');db.records=edit===null?[...db.records,r]:db.records.map(x=>x.id===edit?{...r,paid:x.paid}:x);save();edit=null;selected=null;render()}function changeRecord(){if(selected===null)return alert('Kayıt seçin');edit=selected;render();scrollTo(0,0)}function deleteRecord(){if(selected===null)return alert('Kayıt seçin');if(db.records.some(x=>x.saleId===selected))return alert('Tahsilatı bulunan satış silinemez');if(confirm('Kayıt silinsin mi?')){db.records=db.records.filter(x=>x.id!==selected);save();edit=null;selected=null;render()}}function siteAction(a){if(a===2){if(db.records.some(r=>r.site===db.active)||db.sites.length===1)return alert('Bu şantiye silinemez');if(confirm('Şantiye silinsin mi?')){db.sites=db.sites.filter(s=>s.id!==db.active);db.active=db.sites[0].id}}else{let n=prompt('Şantiye adı',a?site().name:'');if(!n?.trim())return;if(db.sites.some(s=>s.name===n.trim()&&(!a||s.id!==db.active)))return alert('Bu isim mevcut');if(a)site().name=n.trim();else{db.active=Date.now();db.sites.push({id:db.active,name:n.trim()})}}save();render()}function paid(id){let r=db.records.find(x=>x.id===id);r.paid=!r.paid;save();render()}function filterRows(q){let a=document.getElementById('from').value,b=document.getElementById('to').value;document.querySelectorAll('.record').forEach(x=>x.hidden=!(x.textContent.toLocaleLowerCase('tr').includes(q.toLocaleLowerCase('tr'))&&(!a||x.dataset.date>=a)&&(!b||x.dataset.date<=b)))}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='melih-yedek.json';a.click()}async function restore(el){try{let d=JSON.parse(await el.files[0].text());if(!Array.isArray(d.sites)||!Array.isArray(d.records)||!d.sites.some(s=>s.id===d.active)||!d.records.every(r=>Number.isSafeInteger(r.amount)&&r.amount>0&&d.sites.some(s=>s.id===r.site)))throw Error();if(confirm('Mevcut kayıtlar değiştirilsin mi?')){db=d;save();go('home')}}catch{alert('Geçersiz yedek')}}function receipt(){let r=db.records.find(x=>x.id===selected);if(!r)return alert('Tahsilat seçin');app.innerHTML=`<section><h2>${P[r.partner]}</h2><h3>TAHSİLAT MAKBUZU</h3><p>${fmt(r.date)}</p><p>${esc(db.records.find(x=>x.id===r.saleId)?.customer)}</p><p>${esc(r.desc)}</p><h2>${money(r.amount)}</h2><p>İmza: __________________</p></section><button onclick="printReport()">PDF / Yazdır</button><button onclick="render()">Geri</button>`}let timer;function idle(){clearTimeout(timer);timer=setTimeout(()=>go('home'),600000)}['click','input','touchstart'].forEach(e=>document.addEventListener(e,idle));idle();render();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
-</script></html>
+<link rel="manifest" href="manifest.json">
+<title>MELİH GROUP</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142337;--muted:#52647a;--line:#dce3eb;--gold:#eac884;--brand:#173c73;color-scheme:light}
+html{background:#f2f4f7;color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+body{margin:auto;max-width:680px;padding:12px 12px calc(16px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}h1{font-size:1.28rem;letter-spacing:.02em;color:var(--gold)}h2{font-size:1.18rem}h3{font-size:1.02rem}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #c9d4e0;border-radius:11px;min-width:0;min-height:46px;max-width:100%;padding:10px 12px}
+button{font-weight:650;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{filter:brightness(.91)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4198df;outline-offset:1px}
+input,select{width:100%;display:block;margin-top:4px;font-weight:450;color:var(--ink)}[hidden]{display:none!important}
+input[type=date]{appearance:none;-webkit-appearance:none;line-height:1.3}
+label{display:block;font-size:.93rem;font-weight:600}label input,label select{font-size:1rem}
+main,.stack,form{display:grid;gap:11px;grid-template-columns:minmax(0,1fr)}
+.flex,.split,.row,nav{display:flex;align-items:center;gap:8px}
+.split{justify-content:space-between;flex-wrap:wrap}
+.row,nav{align-items:stretch}.row>* ,nav button{flex:1;min-width:0}
+.row button,nav button{padding-inline:5px;font-size:.94rem}
+nav{margin-top:13px}nav button{color:#45576d;background:transparent;border:0;display:grid;place-items:center;gap:4px;padding:9px 3px;font-size:.9rem}
+nav{border:1px solid var(--line);background:white;border-radius:14px}
+svg{flex:none;vertical-align:middle}.tile,section,details.filter{border-radius:15px;border:1px solid var(--line);background:#fff;padding:15px;box-shadow:0 2px 4px #1a325008}
+.hero,.big{background:var(--ink);border:0;color:#fff;border-radius:16px;padding:16px 18px}
+.hero .topline{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #ffffff32}
+.place{color:#dbe4f1;font-size:.9rem;max-width:55%}
+.hero .value{font-size:clamp(1.4rem,6vw,1.78rem);letter-spacing:-.03em;line-height:1.2}
+.hero .stat{font-size:.94rem;color:#deebfc;margin-top:7px}.hero .stat b{color:white}
+.homeBrand{text-align:center;padding:21px 14px}.homeBrand h1{font-size:1.5rem}.homeBrand div{color:var(--gold);font-size:.87rem;margin-top:3px}
+.big{display:block;text-align:left;font-size:1.13rem;color:var(--gold);padding:20px}
+.big b{display:block;color:white;margin-top:5px;font-size:1.34rem}
+.navy,.primary,.gain,.edit,.danger,.quiet{border:0}
+.navy{background:var(--ink);color:white}.primary{background:var(--brand);color:#fff}.gain{background:#126947;color:#fff}
+.edit{color:#794507;background:#fff0cf}.danger{background:#ffeaec;color:#a42029}.quiet{background:#e8eef6;color:#294669}
+.wide{width:100%}.pdf{display:flex;gap:9px;justify-content:center;align-items:center}.pdf svg{color:var(--gold)}
+.partner{border-left:5px solid var(--brand);padding:12px 14px 13px}
+.partner h2{font-size:clamp(1rem,4.25vw,1.18rem);color:var(--brand);letter-spacing:-.023em;min-width:0;flex:1}
+.partner .top{flex-wrap:nowrap}
+.rate{background:var(--brand);color:#fff;padding:4px 10px;border-radius:8px;font-size:.95rem}
+.partner .middle{margin:7px 0 10px;align-items:flex-end}
+.amount,.subvalue{display:grid;gap:1px;min-width:0}
+.amount b{font-size:clamp(1.23rem,5.55vw,1.56rem);letter-spacing:-.03em;line-height:1.2}
+.subvalue b{font-size:1.08rem}.meta,small,.note{font-size:.9rem;color:var(--muted);font-weight:500}
+.status{padding:6px 9px;border-radius:9px;font-weight:700;font-size:.95rem;letter-spacing:-.015em}
+.plus{color:#096643;background:#def5e9}.minus{color:#a41e27;background:#ffe8eb}.even{color:#3f5366;background:#eaf0f5}
+.partner .lower{border-top:1px solid #e5eaf0;padding-top:9px}
+.partner .primary{display:flex;align-items:center;justify-content:center;gap:5px;min-width:125px;min-height:44px}
+.bookTitle{background:var(--brand);color:#fff;padding:15px;border-radius:15px}
+.bookTitle .back{display:flex;align-items:center;background:transparent;color:white;gap:4px;padding:4px 0;min-height:37px;font-size:.95rem;border:0}
+.bookTitle h2{margin:3px 0}.bookTitle .meta{color:#f2f6fd}
+.switch{background:#e1e8f1;padding:4px;gap:2px;border-radius:13px}
+.switch button{color:#43566d;background:transparent;border:0;font-size:.92rem;min-height:44px;padding:6px 4px}
+.switch button.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px #1423371c}
+summary{cursor:pointer;font-weight:600}.filter[open] summary{margin-bottom:10px}
+.entry{border-left:4px solid var(--brand);padding:13px}
+.entry .who{color:var(--brand);font-size:.96rem;font-weight:750}
+.entry .number{font-weight:750;font-size:1.21rem;letter-spacing:-.02em}
+.entry label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+.entry input{width:20px;height:20px;margin:0;min-height:0;flex:none;accent-color:var(--brand)}
+.entry .info{flex:1;display:grid;gap:6px;min-width:0}
+.entry:has(input:checked){outline:2px solid var(--brand);outline-offset:-1px}
+.entry .dueLine{border-top:1px solid #e3e9f0;margin-top:9px;padding-top:9px;font-size:.92rem}
+.entry .dueLine button{min-height:42px}
+.totalLine{font-size:.95rem}.totalLine b{font-size:1.07rem}
+.empty{text-align:center;padding:26px 12px;color:var(--muted)}
+.version{text-align:center;font-size:.82rem;color:var(--muted)}
+#app>form{border-top:5px solid var(--brand)}
+@media(max-width:380px){
+ body{padding-inline:8px}.hero,.partner,.entry{padding:12px}.row,nav{gap:5px}
+ .partner .primary{min-width:108px;padding:9px}.status{font-size:.88rem;padding:6px}
+ .row button,nav button,.switch button{font-size:.875rem}.amount b{font-size:1.18rem}
+}
+.printOnly{display:none}
+@media print{
+ .printOnly{display:inline}
+ @page{size:A4;margin:11mm}
+ body{background:white;max-width:none;margin:0;padding:0}
+ nav,form,button:not(.big),.noprint,input,.filter{display:none!important}
+ .hero,.hero .place,.hero h1,.homeBrand div,.bookTitle,.bookTitle .meta,.big,.big b,.hero .stat,.hero .stat b,.rate{background:white;color:#142337}
+ .partner,.entry,.tile,section,.big{break-inside:avoid;border:1px solid #cbd5e1;box-shadow:none}
+ .partner,.entry{border-left:5px solid var(--brand)}.bookTitle,.hero{padding:8px}.hero .topline{padding:0;margin:0 0 8px}
+ main,.stack{display:block}main>* , .entry{margin-bottom:9px}.status{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav aria-label="Ana menü" id="menu"></nav>
+<script>
+const P=['MELİH GROUP','ÇETİNKAYA MİMARLIK','KAPLAN İNŞAAT'], W=[.25,.25,.5], C=['#173c73','#69419b','#a65320'];
+const key='melih-v1';
+const names={capital:'Sermaye',sale:'Satış',collection:'Tahsilat',received:'Satıştan alınan'};
+const headings={capital:'Sermaye yönetimi',sales:'Gayrimenkul satışları'};
+const kinds={capital:['capital'],sales:['sale','collection','received']};
+const entryNames={capital:'Sermaye ekle',sale:'Satış ekle',collection:'Tahsilat ekle',received:'Ortağın aldığı tutarı ekle'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n).toLocaleString('tr-TR')+' TL';
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const fmt=s=>s?String(s).split('-').reverse().join('.'):'';
+const app=document.getElementById('app');
+const icons={
+ home:'M3 10L12 3L21 10V20Q21 21 20 21H15V14H9V21H4Q3 21 3 20Z',
+ sites:'M2 21H22M5 21V4L14 2V21M14 9H20V21M8 8H10M8 12H10M8 16H10M17 13H17.5',
+ settings:'M4 6H10M16 6H20M4 12H6M12 12H20M4 18H12M18 18H20M15 6a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M11 12a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M17 18a2 2 0 1 1-4 0a2 2 0 1 1 4 0',
+ back:'M15 5L8 12L15 19',next:'M9 5L16 12L9 19',
+ share:'M12 15V2 M7 7l5 -5 5 5 M6 10H4Q3 10 3 12V20Q3 22 5 22H19Q21 22 21 20V12Q21 10 20 10H18'
+};
+function icon(name,size=22){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`}
+document.getElementById('menu').innerHTML=['Ana ekran','Şantiyeler','Ayarlar'].map((title,i)=>{
+ const dest=['home','sites','settings'][i];return `<button onclick="go('${dest}')">${icon(dest)}${title}</button>`
+}).join('');
+let db;
+try{db=JSON.parse(localStorage.getItem(key))}catch{}
+db=db||{sites:[{id:1,name:'Yeni şantiye'}],active:1,records:[]};
+let page='home',book=null,edit=null,selected=null,formKind=null;
+function site(){return db.sites.find(s=>s.id===db.active)}
+function rows(t,i){return db.records.filter(r=>r.site===db.active&&r.type===t&&(i===undefined||r.partner===i))}
+function sum(t,i){return rows(t,i).reduce((a,r)=>a+r.amount,0)}
+function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch(e){alert('Kayıt yapılamadı! Yedek alın.');return false}}
+function repaint(){render();scrollTo(0,0)}
+function go(p){
+ page=p;selected=edit=formKind=null;book=null;repaint()
+}
+function printButton(label='PDF Paylaş'){return `<button class="navy wide pdf" onclick="window.print()">${icon('share')}${label}</button>`}
+function banner(){return '<header class="hero homeBrand"><h1>MELİH GROUP</h1><div>ORTAKLIK VE FİNANS YÖNETİMİ</div></header>'}
+function home(){
+ return banner()+`<button class="big" onclick="go('sites')">AKTİF ŞANTİYE<b>${esc(site().name)}</b></button>
+ <button class="big" onclick="go('capital')">SERMAYE YÖNETİMİ<b>${money(sum('capital'))}</b></button>
+ <button class="big" onclick="go('sales')">GAYRİMENKUL SATIŞLARI<b>${money(sum('sale'))}</b></button>${printButton('Ana Sayfayı PDF Paylaş')}`
+}
+function eligible(group,r,partner=null){
+ return r.site===db.active&&kinds[group].includes(r.type)&&(partner===null||r.partner===partner)
+}
+function dueCount(group,partner=null){
+ return db.records.filter(r=>eligible(group,r,partner)&&r.kind==='Evrak'&&!r.paid).length
+}
+function overview(group){
+ const capital=group==='capital',total=sum(capital?'capital':'sale'),n=dueCount(group);
+ const collected=capital?0:sum('collection');
+ const primary=capital?'Toplam sermaye':'Gayrimenkul satışları';
+ let h=`<header class="hero">
+   <div class="split topline"><h1>MELİH GROUP</h1><span class="place">${esc(site().name)}</span></div>
+   <div class="split"><span>${primary}</span><b class="value">${money(total)}</b></div>
+   ${capital?'':`<div class="split stat"><span>Tahsilat</span><b>${money(collected)}</b></div>
+   <div class="split stat"><span>Kalan bakiye</span><b>${money(total-collected)}</b></div>`}
+ </header>
+ <div class="row"><button class="primary" onclick="openBook('${group}')">Hesap hareketleri</button>
+ <button onclick="openBook('${group}',null,true)">Vadeli evraklar${n?' ('+n+')':''}</button></div>`;
+ if(!capital)h+=`<div class="row"><button class="navy" onclick="startSale('sale')">Satış ekle</button><button class="gain" onclick="startSale('collection')">Tahsilat</button></div>`;
+ return h+P.map((name,i)=>{
+  const given=sum(capital?'capital':'received',i),share=total*W[i],diff=given-share;
+  const status=diff===0?'Dengede':money(Math.abs(diff))+(diff>0?' fazla':capital?' eksik':' alacak');
+  const tone=diff===0?'even':capital?(diff<0?'minus':'plus'):(diff>0?'minus':'even');
+  return `<section class="partner" style="--brand:${C[i]}">
+   <div class="split top"><h2>${name}</h2><b class="rate">%${W[i]*100}</b></div>
+   <div class="split middle"><span class="amount"><span class="meta">${capital?'Yatırılan':'Alınan'}</span><b>${money(given)}</b></span>
+   <span class="status ${tone}">${status}</span></div>
+   <div class="split lower"><span class="subvalue"><span class="meta">${capital?'Sermaye payı':'Hak ediş'}</span><b>${money(share)}</b></span>
+   <button class="primary" aria-label="${name} işlemler" onclick="openBook('${group}',${i})">İşlemler ${icon('next',17)}</button></div>
+  </section>`
+ }).join('')+printButton()
+}
+function openBook(group,partner=null,due=false,initialForm=null){
+ page='book';book={group,partner,due,kind:'',q:'',from:'',to:'',filterOpen:false};
+ selected=edit=formKind=null;
+ if(initialForm){book.kind=initialForm;beginForm(initialForm)}else repaint()
+}
+function startSale(kind){
+ openBook('sales',null,false,kind);
+}
+function beginForm(kind,id=null){
+ if(!kinds[book.group].includes(kind))return;
+ edit=id;selected=null;formKind=kind;page='form';repaint()
+}
+function showBook(){page='book';edit=selected=formKind=null;repaint()}
+function switchTab(due){
+ book.due=due;book.kind='';book.q=book.from=book.to='';book.filterOpen=false;showBook()
+}
+function bookHeader(){
+ const {group,partner}=book;
+ return `<header class="bookTitle" style="--brand:${partner===null?'#142337':C[partner]}">
+ <button class="back" onclick="go('${group}')">${icon('back',18)}${partner===null?'Geri':headings[group]}</button>
+ <h2>${partner===null?headings[group]:P[partner]}</h2>
+ <div class="meta">${esc(site().name)}${partner===null?'':'<span class="printOnly"> · '+headings[group]+'</span>'}</div></header>`
+}
+function partnerOptions(i){return P.map((name,j)=>`<option value="${j}" ${i===j?'selected':''}>${name}</option>`).join('')}
+function choosePartner(value){
+ book.partner=value===''?null:Number(value);selected=null;render()
+}
+function historyView(){
+ const {group,partner,due,kind,q,from,to,filterOpen}=book;
+ const capital=group==='capital',n=dueCount(group,partner);
+ const filters=kinds[group].filter(k=>!due||k!=='sale');
+ const brand=partner===null?C[0]:C[partner];
+ let h=bookHeader()+`
+ <div class="row switch noprint" style="--brand:${brand}">
+  <button class="${!due?'on':''}" aria-pressed="${!due}" onclick="switchTab(false)">Hesap hareketleri</button>
+  <button class="${due?'on':''}" aria-pressed="${due}" onclick="switchTab(true)">Vadeli evraklar${n?' ('+n+')':''}</button>
+ </div>`;
+ if(!due){
+  if(!capital&&partner===null)h+=`<div class="row"><button class="navy" onclick="beginForm('sale')">Satış ekle</button><button class="gain" onclick="beginForm('collection')">Tahsilat ekle</button></div>`;
+  const t=capital?'capital':'received';
+  h+=`<button class="primary" style="--brand:${brand}" onclick="beginForm('${t}')">＋ ${entryNames[t]}</button>`
+ }
+ return h+`<div class="noprint"><select aria-label="Ortak" onchange="choosePartner(this.value)">
+ <option value="">Tüm ortaklar</option>${partnerOptions(partner)}</select>
+ ${capital?'':`<select aria-label="İşlem türü" onchange="book.kind=this.value;refreshList()"><option value="">Tüm işlemler</option>${filters.map(k=>`<option value="${k}" ${kind===k?'selected':''}>${names[k]}</option>`).join('')}</select>`}
+ </div>
+ <details class="filter" ${filterOpen?'open':''} ontoggle="if(book)book.filterOpen=this.open">
+ <summary>Ara ve tarihe göre süz</summary>
+ <input type="search" placeholder="Açıklama, müşteri, bölüm veya tutar" value="${esc(q)}" oninput="book.q=this.value;refreshList()">
+ <div class="row"><label>Başlangıç<input type="date" value="${esc(from)}" onchange="book.from=this.value;refreshList()"></label><label>Bitiş<input type="date" value="${esc(to)}" onchange="book.to=this.value;refreshList()"></label></div>
+ <button class="quiet wide" onclick="clearFilters()">Filtreleri temizle</button></details>
+ <div id="ledger" class="stack">${ledger()}</div>${printButton()}`
+}
+function clearFilters(){book.kind=book.from=book.to=book.q='';book.filterOpen=false;selected=null;render()}
+function refreshList(){selected=null;document.getElementById('ledger').innerHTML=ledger()}
+function summaryText(r){
+ const s=r.type==='collection'?db.records.find(x=>x.site===r.site&&x.type==='sale'&&x.id===r.saleId):r.type==='sale'?r:null;
+ return [s?.unit,s?.customer,r.desc].filter(Boolean).join(' · ')
+}
+function matches(){
+ const {group,partner,due,kind,q,from,to}=book;
+ const needle=q.trim().toLocaleLowerCase('tr-TR');
+ const day=r=>String(due?r.due:r.date);
+ return db.records.filter(r=>eligible(group,r,partner)&&(!due||r.kind==='Evrak')&&(!kind||kind===r.type)
+ &&(!from||day(r)>=from)&&(!to||day(r)<=to)
+ &&(!needle||[P[r.partner],names[r.type],summaryText(r),r.kind,money(r.amount),r.amount].join(' ').toLocaleLowerCase('tr-TR').includes(needle)))
+ .sort((a,b)=>(due?1:-1)*day(a).localeCompare(day(b))||b.id-a.id)
+}
+function ledger(){
+ const list=matches(),due=book.due;
+ let h=`<section class="stack"><div class="split"><h3><span class="noprint">${due?'Bekleyen tutar':'Toplamlar'}</span><span class="printOnly">${due?'Vadeli evraklar':'Hesap hareketleri'}</span></h3><span class="meta">${list.length} kayıt</span></div>`;
+ if(book.from||book.to||book.q)h+=`<p class="note">${[book.from||book.to?(fmt(book.from)||'…')+' – '+(fmt(book.to)||'…'):'',esc(book.q)].filter(Boolean).join(' · ')}</p>`;
+ if(!list.length)return h+'<p class="empty">'+(due?'Bu seçimde vadeli evrak yok.':'Bu seçimde hareket yok.')+'</p></section>';
+ for(const kind of kinds[book.group]){
+  const items=list.filter(r=>r.type===kind);
+  if(!items.length)continue;
+  const amount=items.reduce((a,r)=>a+(due&&r.paid?0:r.amount),0);
+  h+=`<p class="split totalLine"><span>${names[kind]}${due?'<span class="printOnly"> · bekleyen</span>':''}</span><b>${money(amount)}</b></p>`
+ }
+ h+='<small class="noprint">İşlem yapmak için bir kayıt seç.</small></section>';
+ return h+list.map(entry).join('')
+}
+function selectEntry(id){selected=id;document.getElementById('ledger').innerHTML=ledger()}
+function entry(r){
+ const id=Number(r.id),marked=selected===id,desc=summaryText(r),evrak=r.kind==='Evrak';
+ const note=r.paid?'Ödendi':r.due<today()?'Vadesi geçti':r.due===today()?'Vadesi bugün':'Bekliyor';
+ return `<section class="entry" style="--brand:${C[r.partner]}">
+  <label><input type="radio" name="record" ${marked?'checked':''} onchange="selectEntry(${id})">
+  <span class="info"><span class="split"><span class="who">${P[r.partner]}</span><span class="meta">${esc(fmt(r.date))}</span></span>
+  <span class="split"><span>${names[r.type]}${r.type==='sale'?'':' · '+esc(r.kind)}</span><b class="number">${money(r.amount)}</b></span>
+  ${desc?`<span class="meta">${esc(desc)}</span>`:''}</span></label>
+  ${evrak?`<div class="split dueLine"><span>Vade ${esc(fmt(r.due))}</span>
+  <span class="status ${r.paid?'plus':r.due<=today()?'minus':'even'}">${note}</span>
+  ${(book.due||marked)?`<button class="${r.paid?'quiet':'gain'}" onclick="paid(${id})">${r.paid?'Geri al':'Ödendi'}</button>`:''}</div>`:''}
+  ${marked?`<div class="row noprint" style="margin-top:12px"><button class="edit" onclick="changeRecord()">Düzelt</button><button class="danger" onclick="deleteRecord()">Sil</button>${r.type==='collection'?'<button class="primary" onclick="receipt()">Makbuz</button>':''}</div>`:''}
+ </section>`
+}
+
+function chosen(){return matches().find(r=>r.id===selected)}
+function changeRecord(){const r=chosen();if(r)beginForm(r.type,r.id)}
+function deleteRecord(){
+ const r=chosen();if(!r)return;
+ if(db.records.some(x=>x.saleId===r.id))return alert('Tahsilatı bulunan satış silinemez');
+ if(!confirm('Kayıt silinsin mi?'))return;
+ const old=db.records;db.records=old.filter(x=>x.id!==r.id);
+ if(!save())db.records=old;
+ selected=null;render()
+}
+function paid(id){
+ const r=matches().find(x=>x.id===id&&x.kind==='Evrak');if(!r)return;
+ r.paid=!r.paid;if(!save())r.paid=!r.paid;refreshList()
+}
+function formView(){
+ const t=formKind,existing=edit===null?null:db.records.find(x=>x.id===edit&&x.site===db.active&&x.type===t);
+ const r=existing||{},p=book.partner??r.partner??0,sales=rows('sale');
+ let h=bookHeader();
+ if(t==='collection'&&!sales.length)return h+'<section class="stack"><p>Önce bu şantiyeye bir satış ekle.</p><button class="primary" onclick="beginForm(\'sale\')">Satış ekle</button><button onclick="showBook()">Hesap hareketleri</button></section>';
+ h+=`<form class="tile" style="--brand:${C[p]}" onsubmit="submitRecord(event,'${t}')">
+ <div class="split"><h2>${existing?names[t]+' kaydını düzelt':entryNames[t]}</h2><button type="button" class="quiet" onclick="showBook()">Hareketler</button></div>
+ ${book.partner===null?`<label>${t==='received'?'Tutarı alan ortak':t==='capital'?'Sermaye yatıran ortak':'İşlemi yapan ortak'}<select name="partner" onchange="this.form.style.setProperty('--brand',C[this.value])">${partnerOptions(p)}</select></label>`:''}
+ ${t==='sale'?`<label>Bağımsız bölüm<input name="unit" required value="${esc(r.unit)}"></label>
+ <label>Müşteri adı<input name="customer" required value="${esc(r.customer)}"></label>
+ <label>Telefon<input name="phone" type="tel" value="${esc(r.phone)}"></label>`:t==='collection'?`<label>Satış kaydı<select name="saleId" required>${sales.map(s=>`<option value="${Number(s.id)}" ${r.saleId===s.id?'selected':''}>${esc(s.unit)} – ${esc(s.customer)}</option>`).join('')}</select></label>`:''}
+ ${t==='sale'?'<input type="hidden" name="kind" value="Nakit">':`<label>Ödeme şekli<select name="kind" onchange="toggleDue(this.form)"><option>Nakit</option><option ${r.kind==='Evrak'?'selected':''}>Evrak</option></select></label>`}
+ <label>Tarih<input type="date" name="date" required value="${esc(r.date||today())}"></label>
+ <label ${r.kind==='Evrak'?'':'hidden'}>Vade tarihi<input type="date" name="due" ${r.kind==='Evrak'?'required':''} value="${esc(r.due)}"></label>
+ <label>Açıklama<input name="desc" value="${esc(r.desc)}"></label>
+ <label>Tutar (TL)<input name="amount" inputmode="numeric" required placeholder="Tutar (TL)" value="${r.amount?r.amount.toLocaleString('tr-TR'):''}" oninput="formatInput(this)"></label>
+ <div class="row"><button type="button" class="quiet" onclick="showBook()">Vazgeç</button><button class="primary" type="submit">Kaydet</button></div></form>`;
+ return h
+}
+function toggleDue(form){
+ const evrak=form.elements.kind.value==='Evrak',field=form.elements.due;
+ field.parentElement.hidden=!evrak;field.required=evrak
+}
+function formatInput(input){input.value=input.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function submitRecord(e,t){
+ e.preventDefault();
+ if(!book||t!==formKind||!kinds[book.group].includes(t))return;
+ const f=Object.fromEntries(new FormData(e.target)),amount=Number(f.amount.replace(/\D/g,''));
+ if(!Number.isSafeInteger(amount)||amount<=0)return alert('Geçerli tutar girin');
+ if(f.kind==='Evrak'&&!f.due)return alert('Vade tarihi girin');
+ const prev=edit===null?null:db.records.find(x=>x.id===edit&&x.site===db.active&&x.type===t);
+ if(edit!==null&&!prev)return alert('Kayıt bulunamadı.');
+ const p=book.partner??Number(f.partner);
+ if(!Number.isInteger(p)||!P[p])return alert('Ortak seçin');
+ const r={...prev,...f,amount,site:db.active,type:t,partner:p,saleId:t==='collection'?Number(f.saleId):null,
+  id:edit??Date.now(),due:f.kind==='Evrak'?f.due:'',paid:f.kind==='Evrak'&&!!prev?.paid};
+ if(t==='collection'){
+  const s=rows('sale').find(x=>x.id===r.saleId);
+  if(!s||rows('collection').filter(x=>x.saleId===s.id&&x.id!==edit).reduce((a,x)=>a+x.amount,0)+amount>s.amount)return alert('Satış bedeli aşılıyor veya satış yok')
+ }
+ if(t==='sale'&&edit!==null&&rows('collection').filter(x=>x.saleId===edit).reduce((a,x)=>a+x.amount,0)>amount)return alert('Tahsilat toplamından düşük olamaz');
+ if(db.records.some(x=>x.id!==edit&&x.site===r.site&&x.type===t&&x.partner===r.partner&&x.date===r.date&&x.amount===amount&&x.desc===r.desc&&x.saleId===r.saleId&&x.unit===r.unit))return alert('Aynı kayıt mevcut');
+ const original=db.records;
+ db.records=edit===null?[...original,r]:original.map(x=>x.id===edit?r:x);
+ if(!save()){db.records=original;return}
+ if(book.kind&&book.kind!==t)book.kind=t;
+ if(r.kind!=='Evrak')book.due=false;
+ book.from=book.to=book.q='';book.filterOpen=false;
+ showBook()
+}
+function receipt(){
+ const r=chosen();if(!r||r.type!=='collection')return;
+ const s=rows('sale').find(x=>x.id===r.saleId);
+ app.innerHTML=`<section class="stack">
+ <h2 style="color:${C[r.partner]}">${P[r.partner]}</h2><h3>TAHSİLAT MAKBUZU</h3>
+ <p>${esc(fmt(r.date))}</p><p>${esc(s?.customer)}</p><p>${esc(s?.unit)}</p>
+ <p>${esc(r.desc)}</p><h2>${money(r.amount)}</h2><p>İmza __________________</p>
+ </section>${printButton('PDF / Yazdır')}<button onclick="render()">Geri</button>`;scrollTo(0,0)
+}
+function sitesPage(){
+ return banner()+`<section class="stack"><h2>Şantiyeler</h2>${db.sites.map(s=>`<button class="${s.id===db.active?'navy':''}" onclick="selectSite(${Number(s.id)})">${s.id===db.active?'✓ ':''}${esc(s.name)}</button>`).join('')}
+ <div class="row"><button class="gain" onclick="siteAction(0)">Ekle</button><button class="edit" onclick="siteAction(1)">Düzelt</button><button class="danger" onclick="siteAction(2)">Sil</button></div></section>`
+}
+function selectSite(id){if(!db.sites.some(s=>s.id===id))return;db.active=id;save();render()}
+function siteAction(a){
+ if(a===2){
+  if(db.records.some(r=>r.site===db.active)||db.sites.length===1)return alert('Bu şantiye silinemez');
+  if(!confirm('Şantiye silinsin mi?'))return;
+  db.sites=db.sites.filter(s=>s.id!==db.active);db.active=db.sites[0].id;
+ }else{
+  let n=prompt('Şantiye adı',a?site().name:'')?.trim();if(!n)return;
+  if(db.sites.some(s=>s.name===n&&(!a||s.id!==db.active)))return alert('Bu isim mevcut');
+  if(a)site().name=n;else{db.active=Date.now();db.sites.push({id:db.active,name:n})}
+ }
+ save();render()
+}
+function settings(){
+ return banner()+'<section class="stack"><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP V1.1</span></section>'
+}
+function backup(){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));
+ a.download='melih-yedek.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+async function restore(el){
+ if(!el.files[0])return;
+ try{
+  const d=JSON.parse(await el.files[0].text());
+  if(!Array.isArray(d.sites)||!Array.isArray(d.records)||!d.sites.some(s=>s.id===d.active)
+    ||!d.sites.every(s=>Number.isSafeInteger(s.id))||!d.records.every(r=>Number.isSafeInteger(r.id)&&Number.isSafeInteger(r.amount)&&r.amount>0&&d.sites.some(s=>s.id===r.site)&&Number.isInteger(r.partner)&&P[r.partner]&&Object.hasOwn(names,r.type)))throw Error();
+  if(confirm('Mevcut kayıtlar değiştirilsin mi?')){
+   const old=db;db=d;if(save())go('home');else db=old
+  }
+ }catch{alert('Geçersiz yedek')}
+}
+function render(){
+ if(page==='home')app.innerHTML=home();
+ else if(page==='capital'||page==='sales')app.innerHTML=overview(page);
+ else if(page==='book')app.innerHTML=historyView();
+ else if(page==='form')app.innerHTML=formView();
+ else if(page==='sites')app.innerHTML=sitesPage();
+ else if(page==='settings')app.innerHTML=settings()
+}
+let timer;
+function idle(){clearTimeout(timer);timer=setTimeout(()=>go('home'),600000)}
+['click','input','touchstart'].forEach(e=>document.addEventListener(e,idle));
+idle();render();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+</script>
+</body>
+</html>
