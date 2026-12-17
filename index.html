@@ -107,6 +107,20 @@ body:has(#app>.homeColumns){padding:8px 8px 8px;padding-top:max(8px,env(safe-are
 .homeColumns .homePartner{align-content:space-evenly;grid-template-rows:minmax(38px,auto) auto auto auto auto}
 .homeColumns .homeSummary{min-height:0}
 }
+</style><style>
+@media screen and (orientation:portrait){
+body:has(#app>.homeColumns){min-height:100dvh;display:flex;flex-direction:column;padding:8px}
+#app:has(>.homeColumns){flex:1 0 auto;min-height:calc(100dvh - 16px);display:flex;flex-direction:column;gap:7px}
+#app:has(>.homeColumns)>*{flex-shrink:0}
+#app:has(>.homeColumns)>.homeColumns{flex:1 0 auto;display:flex;flex-direction:column;gap:7px}
+.homeColumns>.homePanel{flex:1 0 auto;display:flex;flex-direction:column;gap:6px}
+.homeColumns>.homeSale{flex-grow:1.2}
+.homeColumns .homePartnerGrid{flex:1 0 auto}
+.homeColumns .homePartner{height:100%;align-content:space-evenly}
+.homeColumns .homeAction{flex:none}
+.homeColumns .homeSummary{flex:none}
+#app:has(>.homeColumns)>.version{margin-top:0}
+}
 </style></head>
 <body>
 <main id="app"></main>
@@ -152,7 +166,7 @@ function banner(){return '<header class="hero homeBrand"><h1>MELİH GROUP FİNAN
 function mini(group){const capital=group==='capital';return '<div class="miniGrid">'+P.map((n,i)=>{const a=sum(capital?'capital':'received',i),share=sum(capital?'capital':'collection')*W[i],diff=capital?a-share:share-a;return '<button class="mini" onclick="openBook(\''+group+'\','+i+')" style="--brand:'+C[i]+'"><span class="miniName">'+n+'<br>%'+W[i]*100+'</span><small>'+(capital?'Aktarılan sermaye':'Hak ediş')+'</small><b>'+money(capital?a:share)+'</b>'+(!capital?'<small>Aldığı</small><b>'+money(a)+'</b>':'')+'<small>'+(capital?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(capital&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div>'}
 function home(){
  const panel=(group)=>{const cap=group==='capital';const total=sum(cap?'capital':'sale');return '<div class="homePanel '+(cap?'homeCap':'homeSale')+'"><button class="homeAction" onclick="go(\''+group+'\')">'+(cap?'SERMAYE İŞLEMLERİ':'SATIŞ İŞLEMLERİ')+' ›</button><div class="homePartnerGrid">'+P.map((n,i)=>{const a=sum(cap?'capital':'received',i),share=sum(cap?'capital':'collection')*W[i],diff=cap?a-share:share-a;return '<button class="homePartner" onclick="openBook(\''+group+'\','+i+')"><strong style="background:'+C[i]+'">'+['MELİH','ÇETİNKAYA','KAPLAN'][i]+' %'+W[i]*100+'</strong><small>'+(cap?'Verilen sermaye':'Aldığı ödeme')+'</small><b>'+money(a)+'</b><small>'+(cap?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(cap&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div><div class="homeTotal"><strong>'+(cap?'TOPLAM SERMAYE':'TOPLAM SATIŞ')+'</strong><b>'+money(total)+'</b></div>'+(cap?'':'<div class="homeSummary"><small>Tahsilat</small><b>'+money(sum('collection'))+'</b><small>Kalan tahsilat</small><b>'+money(sum('sale')-sum('collection'))+'</b></div>')+'</div>'};
- return '<header class="hero compact"><h1>MELİH GROUP FİNANS</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><div class="homeColumns">'+panel('capital')+panel('sales')+'</div><button class="quiet wide homePdf" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP FİNANS V1.0 · R36</div>';
+ return '<header class="hero compact"><h1>MELİH GROUP FİNANS</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><div class="homeColumns">'+panel('capital')+panel('sales')+'</div><button class="quiet wide homePdf" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP FİNANS V1.0 · R37</div>';
 }
 let generalPDF=null;
 function downloadPDF(file){const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000)}
@@ -448,7 +462,7 @@ function siteAction(a){
  save();render()
 }
 function settings(){
- return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP FİNANS V1.0 · R36</span></section>'
+ return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP FİNANS V1.0 · R37</span></section>'
 }
 function backup(){
  const a=document.createElement('a');
