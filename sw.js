@@ -1,4 +1,4 @@
-const CACHE = 'melih-group-v1.0-shell-4';
+const CACHE = 'melih-group-v1.0-shell-6';
 const scope = self.registration.scope;
 const files = ['./', 'index.html', 'manifest.json', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']
   .map(file => new URL(file, scope).href);
