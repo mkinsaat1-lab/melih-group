@@ -133,12 +133,12 @@ function repaint(){render();scrollTo(0,0)}
 function go(p){
  page=p;selected=edit=formKind=null;book=null;repaint()
 }
-function printBookAll(){window.print()}
+function printBookAll(){if(!book||page!=='book')return;const list=db.records.filter(r=>eligible(book.group,r,book.partner));let report=document.querySelector('#ledger .printReport');if(!report){report=document.createElement('div');report.className='printReport';document.getElementById('ledger').appendChild(report)}report.innerHTML=reportTables(list,book.group,book.partner);window.print()}
 function printButton(label='PDF Paylaş'){return `<button class="navy wide pdf" onclick="${page==='book'?'printBookAll()':'window.print()'}">${icon('share')}${label}</button>`}
 function banner(){return '<header class="hero homeBrand"><h1>MELİH GROUP</h1><div>ORTAKLIK VE FİNANS YÖNETİMİ</div></header>'}
 function mini(group){const capital=group==='capital';return '<div class="miniGrid">'+P.map((n,i)=>{const a=sum(capital?'capital':'received',i),share=sum(capital?'capital':'collection')*W[i],diff=capital?a-share:share-a;return '<button class="mini" onclick="openBook(\''+group+'\','+i+')" style="--brand:'+C[i]+'"><span class="miniName">'+n+'<br>%'+W[i]*100+'</span><small>'+(capital?'Aktarılan sermaye':'Hak ediş')+'</small><b>'+money(capital?a:share)+'</b>'+(!capital?'<small>Aldığı</small><b>'+money(a)+'</b>':'')+'<small>'+(capital?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(capital&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div>'}
 function home(){
- return '<header class="hero compact"><h1>MELİH GROUP</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><button class="big capitalBig" onclick="go(\'capital\')">SERMAYE YÖNETİMİ<b>'+money(sum('capital'))+'</b></button>'+mini('capital')+'<button class="big salesBig" onclick="go(\'sales\')">GAYRİMENKUL SATIŞLARI<b>Satış: '+money(sum('sale'))+'</b><b>Tahsilat: '+money(sum('collection'))+'</b></button>'+mini('sales')+'<button class="quiet wide" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP V1.0 · R4</div>'
+ return '<header class="hero compact"><h1>MELİH GROUP</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><button class="big capitalBig" onclick="go(\'capital\')">SERMAYE YÖNETİMİ<b>'+money(sum('capital'))+'</b></button>'+mini('capital')+'<button class="big salesBig" onclick="go(\'sales\')">GAYRİMENKUL SATIŞLARI<b>Satış: '+money(sum('sale'))+'</b><b>Tahsilat: '+money(sum('collection'))+'</b></button>'+mini('sales')+'<button class="quiet wide" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP V1.0 · R5</div>'
 
 }
 function generalReport(){app.innerHTML=bookHeaderReport()+['capital','sales'].map(g=>reportTables(db.records.filter(r=>eligible(g,r)),g,null)).join('')+printButton('A4 dikey PDF / Yazdır')+'<button onclick="go(\'home\')">Ana ekran</button>'}
@@ -366,7 +366,7 @@ function siteAction(a){
  save();render()
 }
 function settings(){
- return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP V1.0 · R4</span></section>'
+ return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP V1.0 · R5</span></section>'
 }
 function backup(){
  const a=document.createElement('a');
