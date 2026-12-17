@@ -133,12 +133,12 @@ function repaint(){render();scrollTo(0,0)}
 function go(p){
  page=p;selected=edit=formKind=null;book=null;repaint()
 }
-function printBookAll(){if(page!=='book'||!book){window.print();return}const list=db.records.filter(r=>eligible(book.group,r,book.partner));const el=document.getElementById('ledger');const previous=el.innerHTML;el.innerHTML='<div class="printReport">'+reportTables(list,book.group,book.partner)+'</div>';try{window.print()}finally{el.innerHTML=previous}}
+function printBookAll(){window.print()}
 function printButton(label='PDF Paylaş'){return `<button class="navy wide pdf" onclick="${page==='book'?'printBookAll()':'window.print()'}">${icon('share')}${label}</button>`}
 function banner(){return '<header class="hero homeBrand"><h1>MELİH GROUP</h1><div>ORTAKLIK VE FİNANS YÖNETİMİ</div></header>'}
 function mini(group){const capital=group==='capital';return '<div class="miniGrid">'+P.map((n,i)=>{const a=sum(capital?'capital':'received',i),share=sum(capital?'capital':'collection')*W[i],diff=capital?a-share:share-a;return '<button class="mini" onclick="openBook(\''+group+'\','+i+')" style="--brand:'+C[i]+'"><span class="miniName">'+n+'<br>%'+W[i]*100+'</span><small>'+(capital?'Aktarılan sermaye':'Hak ediş')+'</small><b>'+money(capital?a:share)+'</b>'+(!capital?'<small>Aldığı</small><b>'+money(a)+'</b>':'')+'<small>'+(capital?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(capital&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div>'}
 function home(){
- return '<header class="hero compact"><h1>MELİH GROUP</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><button class="big capitalBig" onclick="go(\'capital\')">SERMAYE YÖNETİMİ<b>'+money(sum('capital'))+'</b></button>'+mini('capital')+'<button class="big salesBig" onclick="go(\'sales\')">GAYRİMENKUL SATIŞLARI<b>Satış: '+money(sum('sale'))+'</b><b>Tahsilat: '+money(sum('collection'))+'</b></button>'+mini('sales')+'<button class="quiet wide" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP V1.0</div>'
+ return '<header class="hero compact"><h1>MELİH GROUP</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><button class="big capitalBig" onclick="go(\'capital\')">SERMAYE YÖNETİMİ<b>'+money(sum('capital'))+'</b></button>'+mini('capital')+'<button class="big salesBig" onclick="go(\'sales\')">GAYRİMENKUL SATIŞLARI<b>Satış: '+money(sum('sale'))+'</b><b>Tahsilat: '+money(sum('collection'))+'</b></button>'+mini('sales')+'<button class="quiet wide" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP V1.0 · R4</div>'
 
 }
 function generalReport(){app.innerHTML=bookHeaderReport()+['capital','sales'].map(g=>reportTables(db.records.filter(r=>eligible(g,r)),g,null)).join('')+printButton('A4 dikey PDF / Yazdır')+'<button onclick="go(\'home\')">Ana ekran</button>'}
@@ -247,7 +247,7 @@ function ledger(){
  const list=matches(),due=book.due;
  let h=`<section class="stack"><div class="split"><h3><span class="noprint">${due?'Bekleyen tutar':'Toplamlar'}</span><span class="printOnly">${due?'Vadeli evraklar':'Hesap hareketleri'}</span></h3><span class="meta">${list.length} kayıt</span></div>`;
  if(book.from||book.to||book.q)h+=`<p class="note">${[book.from||book.to?(fmt(book.from)||'…')+' – '+(fmt(book.to)||'…'):'',esc(book.q)].filter(Boolean).join(' · ')}</p>`;
- if(!list.length)return h+'<p class="empty">'+(due?'Bu seçimde vadeli evrak yok.':'Bu seçimde hareket yok.')+'</p></section>';
+ if(!list.length)return h+'<p class="empty">Bu seçimde hareket yok.</p></section><div class="printReport">'+reportTables(db.records.filter(r=>eligible(book.group,r,book.partner)),book.group,book.partner)+'</div>';
  for(const kind of kinds[book.group]){
   const items=list.filter(r=>r.type===kind);
   if(!items.length)continue;
@@ -255,7 +255,7 @@ function ledger(){
   h+=`<p class="split totalLine"><span>${names[kind]}${due?'<span class="printOnly"> · bekleyen</span>':''}</span><b>${money(amount)}</b></p>`
  }
  h+='<small class="noprint">İşlem yapmak için bir kayıt seç.</small></section>';
- return h+'<div class="screenLedger">'+(book.partner===null?[-1,0,1,2].map(i=>{const rr=list.filter(r=>i===-1?book.group==='sales'&&r.type!=='received':r.partner===i&&(book.group==='capital'||r.type==='received'));return rr.length?'<h3 style="color:'+(C[i]||'#16796A')+'">'+(P[i]||'SATIŞ VE TAHSİLAT')+'</h3>'+rr.map(entry).join(''):''}).join(''):list.map(entry).join(''))+'</div><div class="row noprint"><button class="edit" '+(!selected?'disabled':'')+' onclick="changeRecord()">DÜZELT</button><button class="danger" '+(!selected?'disabled':'')+' onclick="deleteRecord()">SİL</button></div>'+(list.some(r=>r.id===selected&&r.type==='collection')?'<button class="primary noprint" onclick="receipt()">Makbuz</button>':'')+'<div class="printReport">'+reportTables(list,book.group,book.partner)+'</div>'
+ return h+'<div class="screenLedger">'+(book.partner===null?[-1,0,1,2].map(i=>{const rr=list.filter(r=>i===-1?book.group==='sales'&&r.type!=='received':r.partner===i&&(book.group==='capital'||r.type==='received'));return rr.length?'<h3 style="color:'+(C[i]||'#16796A')+'">'+(P[i]||'SATIŞ VE TAHSİLAT')+'</h3>'+rr.map(entry).join(''):''}).join(''):list.map(entry).join(''))+'</div><div class="row noprint"><button class="edit" '+(!selected?'disabled':'')+' onclick="changeRecord()">DÜZELT</button><button class="danger" '+(!selected?'disabled':'')+' onclick="deleteRecord()">SİL</button></div>'+(list.some(r=>r.id===selected&&r.type==='collection')?'<button class="primary noprint" onclick="receipt()">Makbuz</button>':'')+'<div class="printReport">'+reportTables(db.records.filter(r=>eligible(book.group,r,book.partner)),book.group,book.partner)+'</div>'
 }
 function selectEntry(id){selected=id;document.getElementById('ledger').innerHTML=ledger()}
 function entry(r){
@@ -366,7 +366,7 @@ function siteAction(a){
  save();render()
 }
 function settings(){
- return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP V1.0</span></section>'
+ return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP V1.0 · R4</span></section>'
 }
 function backup(){
  const a=document.createElement('a');
@@ -396,7 +396,7 @@ let timer;
 function idle(){clearTimeout(timer);timer=setTimeout(()=>go('home'),600000)}
 ['click','input','touchstart'].forEach(e=>document.addEventListener(e,idle));
 idle();render();
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script>
 </body>
 </html>
