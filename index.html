@@ -239,7 +239,7 @@ function matches(){
  const day=r=>String(due?r.due:r.date);
  return db.records.filter(r=>eligible(group,r,partner)&&(!due||r.kind==='Evrak')&&(!kind||kind===r.type)
  &&(!from||day(r)>=from)&&(!to||day(r)<=to)
- &&(!needle||[P[r.partner],names[r.type],summaryText(r),r.kind,money(r.amount),r.amount].join(' ').toLocaleLowerCase('tr-TR').includes(needle)))
+ &&(!needle||[P[r.partner],names[r.type],summaryText(r),r.issuer,r.kind,money(r.amount),r.amount].join(' ').toLocaleLowerCase('tr-TR').includes(needle)))
  .sort((a,b)=>(due?1:-1)*day(a).localeCompare(day(b))||b.id-a.id)
 }
 function ledger(){
@@ -259,7 +259,7 @@ function ledger(){
 function selectEntry(id){selected=id;document.getElementById('ledger').innerHTML=ledger()}
 function entry(r){
  const id=Number(r.id),marked=selected===id,desc=summaryText(r),evrak=r.kind==='Evrak';
- const note=r.paid?'Ödendi':r.due<today()?'Vadesi geçti':r.due===today()?'Vadesi bugün':'Bekliyor';
+ const note=r.status==='İade edildi'?'İade edildi':r.paid?'Tahsil edildi':r.due<today()?'Vadesi geçti':r.due===today()?'Vadesi bugün':'Bekliyor';
  return `<section class="entry" style="--brand:${C[r.partner]}">
   <label><input type="radio" name="record" ${marked?'checked':''} onchange="selectEntry(${id})">
   <span class="info"><span class="split"><span class="who">${P[r.partner]}</span><span class="meta">${esc(fmt(r.date))}</span></span>
@@ -267,7 +267,7 @@ function entry(r){
   ${desc?`<span class="meta">${esc(desc)}</span>`:''}</span></label>
   ${evrak?`<div class="split dueLine"><span>Vade ${esc(fmt(r.due))}</span>
   <span class="status ${r.paid?'plus':r.due<=today()?'minus':'even'}">${note}</span>
-  ${(book.due||marked)?`<button class="${r.paid?'quiet':'gain'}" onclick="paid(${id})">${r.paid?'Geri al':'Ödendi'}</button>`:''}</div>`:''}
+  ${(book.due||marked)?`<button class="${r.paid?'quiet':'gain'}" onclick="paid(${id})">${r.paid?'Geri al':'Tahsil edildi'}</button><button class="danger" onclick="returnInstrument(${id})">İade edildi</button>`:''}</div>`:''}
   ${marked?`<div class="row noprint" style="margin-top:12px"><button class="edit" onclick="changeRecord()">Düzelt</button><button class="danger" onclick="deleteRecord()">Sil</button>${r.type==='collection'?'<button class="primary" onclick="receipt()">Makbuz</button>':''}</div>`:''}
  </section>`
 }
@@ -284,7 +284,7 @@ function deleteRecord(){
 }
 function paid(id){
  const r=matches().find(x=>x.id===id&&x.kind==='Evrak');if(!r)return;
- r.paid=!r.paid;if(!save())r.paid=!r.paid;refreshList()
+ const old={...r};r.paid=!r.paid;r.status=r.paid?'Tahsil edildi':'Bekliyor';if(!save())Object.assign(r,old);refreshList()
 }
 function formView(){
  const t=formKind,existing=edit===null?null:db.records.find(x=>x.id===edit&&x.site===db.active&&x.type===t);
@@ -299,15 +299,16 @@ function formView(){
  <label>Telefon<input name="phone" type="tel" value="${esc(r.phone)}"></label>`:t==='collection'?`<label>Satış kaydı<select name="saleId" required>${sales.map(s=>`<option value="${Number(s.id)}" ${r.saleId===s.id?'selected':''}>${esc(s.unit)} – ${esc(s.customer)}</option>`).join('')}</select></label>`:''}
  ${t==='sale'?'<input type="hidden" name="kind" value="Nakit">':`<label>Ödeme şekli<select name="kind" onchange="toggleDue(this.form)"><option>Nakit</option><option ${r.kind==='Evrak'?'selected':''}>Evrak</option></select></label>`}
  <label>Tarih<input type="date" name="date" required value="${esc(r.date||today())}"></label>
- <label ${r.kind==='Evrak'?'':'hidden'}>Vade tarihi<input type="date" name="due" ${r.kind==='Evrak'?'required':''} value="${esc(r.due)}"></label>
+ <label ${r.kind==='Evrak'?'':'hidden'}>Evrak türü<select name="instrument"><option>Çek</option><option ${r.instrument==='Senet'?'selected':''}>Senet</option></select></label><label ${r.kind==='Evrak'?'':'hidden'}>Keşideci / borçlu<input name="issuer" value="${esc(r.issuer)}"></label><label ${r.kind==='Evrak'?'':'hidden'}>Vade tarihi<input type="date" name="due" ${r.kind==='Evrak'?'required':''} value="${esc(r.due)}"></label>
  <label>Açıklama<input name="desc" value="${esc(r.desc)}"></label>
  <label>Tutar (TL)<input name="amount" inputmode="numeric" required placeholder="Tutar (TL)" value="${r.amount?r.amount.toLocaleString('tr-TR'):''}" oninput="formatInput(this)"></label>
  <div class="row"><button type="button" class="quiet" onclick="showBook()">Vazgeç</button><button class="primary" type="submit">Kaydet</button></div></form>`;
  return h
 }
+function returnInstrument(id){const r=matches().find(x=>x.id===id&&x.kind==='Evrak');if(!r||!confirm('Evrak iade edilsin mi?'))return;const old={...r};r.status='İade edildi';r.paid=false;if(!save())Object.assign(r,old);refreshList()}
 function toggleDue(form){
  const evrak=form.elements.kind.value==='Evrak',field=form.elements.due;
- field.parentElement.hidden=!evrak;field.required=evrak
+ field.parentElement.hidden=!evrak;field.required=evrak;for(const n of ['instrument','issuer'])form.elements[n].parentElement.hidden=!evrak;form.elements.issuer.required=evrak
 }
 function formatInput(input){input.value=input.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function submitRecord(e,t){
