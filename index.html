@@ -133,7 +133,8 @@ function repaint(){render();scrollTo(0,0)}
 function go(p){
  page=p;selected=edit=formKind=null;book=null;repaint()
 }
-function printButton(label='PDF Paylaş'){return `<button class="navy wide pdf" onclick="window.print()">${icon('share')}${label}</button>`}
+function printBookAll(){if(page!=='book'||!book){window.print();return}const list=db.records.filter(r=>eligible(book.group,r,book.partner));const el=document.getElementById('ledger');const previous=el.innerHTML;el.innerHTML='<div class="printReport">'+reportTables(list,book.group,book.partner)+'</div>';try{window.print()}finally{el.innerHTML=previous}}
+function printButton(label='PDF Paylaş'){return `<button class="navy wide pdf" onclick="${page==='book'?'printBookAll()':'window.print()'}">${icon('share')}${label}</button>`}
 function banner(){return '<header class="hero homeBrand"><h1>MELİH GROUP</h1><div>ORTAKLIK VE FİNANS YÖNETİMİ</div></header>'}
 function mini(group){const capital=group==='capital';return '<div class="miniGrid">'+P.map((n,i)=>{const a=sum(capital?'capital':'received',i),share=sum(capital?'capital':'collection')*W[i],diff=capital?a-share:share-a;return '<button class="mini" onclick="openBook(\''+group+'\','+i+')" style="--brand:'+C[i]+'"><span class="miniName">'+n+'<br>%'+W[i]*100+'</span><small>'+(capital?'Aktarılan sermaye':'Hak ediş')+'</small><b>'+money(capital?a:share)+'</b>'+(!capital?'<small>Aldığı</small><b>'+money(a)+'</b>':'')+'<small>'+(capital?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(capital&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div>'}
 function home(){
