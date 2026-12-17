@@ -138,7 +138,7 @@ function printButton(label='PDF Paylaş'){return `<button class="navy wide pdf" 
 function banner(){return '<header class="hero homeBrand"><h1>MELİH GROUP</h1><div>ORTAKLIK VE FİNANS YÖNETİMİ</div></header>'}
 function mini(group){const capital=group==='capital';return '<div class="miniGrid">'+P.map((n,i)=>{const a=sum(capital?'capital':'received',i),share=sum(capital?'capital':'collection')*W[i],diff=capital?a-share:share-a;return '<button class="mini" onclick="openBook(\''+group+'\','+i+')" style="--brand:'+C[i]+'"><span class="miniName">'+n+'<br>%'+W[i]*100+'</span><small>'+(capital?'Aktarılan sermaye':'Hak ediş')+'</small><b>'+money(capital?a:share)+'</b>'+(!capital?'<small>Aldığı</small><b>'+money(a)+'</b>':'')+'<small>'+(capital?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(capital&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div>'}
 function home(){
- return '<header class="hero compact"><h1>MELİH GROUP</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><button class="big capitalBig" onclick="go(\'capital\')">SERMAYE YÖNETİMİ<b>'+money(sum('capital'))+'</b></button>'+mini('capital')+'<button class="big salesBig" onclick="go(\'sales\')">GAYRİMENKUL SATIŞLARI<b>Satış: '+money(sum('sale'))+'</b><b>Tahsilat: '+money(sum('collection'))+'</b></button>'+mini('sales')+'<button class="quiet wide" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP V1.0 · R8</div>'
+ return '<header class="hero compact"><h1>MELİH GROUP</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><button class="big capitalBig" onclick="go(\'capital\')">SERMAYE YÖNETİMİ<b>'+money(sum('capital'))+'</b></button>'+mini('capital')+'<button class="big salesBig" onclick="go(\'sales\')">GAYRİMENKUL SATIŞLARI<b>Satış: '+money(sum('sale'))+'</b><b>Tahsilat: '+money(sum('collection'))+'</b></button>'+mini('sales')+'<button class="quiet wide" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP V1.0 · R9</div>'
 
 }
 function generalReport(){app.innerHTML=bookHeaderReport()+['capital','sales'].map(g=>reportTables(db.records.filter(r=>eligible(g,r)),g,null)).join('')+printButton('A4 dikey PDF / Yazdır')+'<button onclick="go(\'home\')">Ana ekran</button>'}
@@ -342,8 +342,7 @@ function submitRecord(e,t){
 async function shareReceipt(){
  const el=document.getElementById('receiptDocument');if(!el)return;
  try{
- const c=document.createElement('canvas');c.width=1240;c.height=1754;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);let y=100;
- for(const node of el.children){const heading=/^H/.test(node.tagName);g.font=(heading?'bold 38':'29')+'px Arial';g.fillStyle=node.tagName==='H2'?(node.style.color||'#142337'):'#142337';const words=node.textContent.trim().split(/\s+/);let line='';for(const w of words){if(g.measureText(line+' '+w).width>1040&&line){g.fillText(line,100,y);y+=42;line=w}else line+=(line?' ':'')+w}if(line){g.fillText(line,100,y);y+=heading?65:49}}
+ const c=el;
  const jpg=atob(c.toDataURL('image/jpeg',0.94).split(',')[1]);let pdf='%PDF-1.4\n',offsets=[0];function obj(n,v){offsets[n]=pdf.length;pdf+=n+' 0 obj\n'+v+'\nendobj\n'}obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');obj(4,'<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'+jpg+'\nendstream');const cmd='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';obj(5,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'\nendstream');const x=pdf.length;pdf+='xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';const file=new File([Uint8Array.from(pdf,ch=>ch.charCodeAt(0))],'Tahsilat-Makbuzu.pdf',{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]})}else{const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
  }catch(e){if(e.name!=='AbortError')alert('PDF paylaşımı başarısız: '+e.message)}
 }
@@ -353,19 +352,19 @@ function amountWords(n){
 }
 function receipt(){
  const r=chosen();if(!r||r.type!=='collection')return;
- const s=rows('sale').find(x=>x.id===r.saleId),pending=!valid(r),ev=r.kind==='Evrak';
- const title=pending?'EVRAK TESLİM MAKBUZU':'TAHSİLAT MAKBUZU';
+ const sale=rows('sale').find(x=>x.id===r.saleId),pending=!valid(r),ev=r.kind==='Evrak',brand=C[r.partner],partner=P[r.partner],customer=sale?.customer||'—';
  const note=r.status==='İade edildi'?'Bu evrak iade edilmiştir; tahsilat gerçekleşmemiştir.':pending?'Yukarıdaki evrak satış bedeline mahsuben teslim alınmıştır. Henüz tahsil edilmemiştir.':'Yukarıda belirtilen tutar, ilgili bağımsız bölümün satış bedeline mahsuben '+(ev?'evrak yoluyla':'nakden')+' tahsil edilmiştir.';
- app.innerHTML=`<section id="receiptDocument" class="stack" style="background:white;color:#142337;border:1px solid #ccd4df;padding:18px">
- <h2 style="color:${C[r.partner]};text-align:center">${P[r.partner]}</h2><h3 style="text-align:center">${title}</h3>
- <p>Makbuz No: ${esc(r.id)} · Tarih: ${esc(fmt(r.date))}</p>
- <p>Şantiye: ${esc(site().name)}</p><p>Sayın: ${esc(s?.customer||'—')}</p><p>Bağımsız bölüm: ${esc(s?.unit||'—')}</p>
- <p>Ödeme şekli: ${esc(ev?(r.instrument||'Evrak'):'Nakit')}</p>
- ${ev?'<p>Keşideci / borçlu: '+esc(r.issuer||'—')+'</p><p>Vade: '+esc(fmt(r.due)||'—')+'</p>':''}
- <h3>${pending?'EVRAK TUTARI':'TAHSİL EDİLEN TUTAR'}</h3><h2 style="color:${C[r.partner]}">${money(r.amount)}</h2>
- <p>Yalnız ${amountWords(r.amount)} TÜRK LİRASI</p><p>${esc(note)}</p>${r.desc?'<p>Açıklama: '+esc(r.desc)+'</p>':''}
- <p>TESLİM EDEN: ${esc(s?.customer||'—')}</p><p>İmza __________________</p><p>TESLİM ALAN: ${P[r.partner]}</p><p>Kaşe / İmza __________________</p>
- </section><button class="navy wide pdf" onclick="shareReceipt()">${icon('share')}PDF Paylaş</button><button onclick="render()">Geri</button>`;scrollTo(0,0)
+ app.innerHTML='<section class="stack" style="padding:0"><canvas id="receiptDocument" width="1240" height="1754" style="width:100%;height:auto;display:block;background:white"></canvas></section><button class="navy wide pdf" onclick="shareReceipt()">PDF Paylaş</button><button onclick="render()">Geri</button>';
+ const c=document.getElementById('receiptDocument'),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1240,1754);
+ function txt(v,x,y,size=34,bold=false,color='#111111',align='left',max=1060){g.font=(bold?'bold ':'')+size+'px Arial';g.fillStyle=color;g.textAlign=align;g.fillText(String(v),x,y,max)}
+ function line(y,color='#dddddd',w=2){g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(80,y);g.lineTo(1160,y);g.stroke()}
+ function wrap(v,x,y,max,size=34,bold=false,align='left'){g.font=(bold?'bold ':'')+size+'px Arial';let l='';for(const w of String(v).split(/\s+/)){if(l&&g.measureText(l+' '+w).width>max){txt(l,x,y,size,bold,'#111',align,max);y+=size*1.3;l=w}else l+=(l?' ':'')+w}if(l){txt(l,x,y,size,bold,'#111',align,max);y+=size*1.3}return y}
+ txt(partner,620,115,64,true,brand,'center');txt(pending?'EVRAK TESLİM MAKBUZU':'TAHSİLAT MAKBUZU',620,195,43,true,'#111','center');line(245,brand,5);
+ const num=String(r.id);txt('Makbuz No: '+num.slice(-8),80,320,35,true);txt(fmt(r.date),1160,320,35,true,'#111','right');
+ const fields=[['Şantiye',site().name],['Sayın',customer],['Bağımsız bölüm',sale?.unit||'—'],['Ödeme şekli',ev?(r.instrument||'Evrak'):'Nakit']];if(ev)fields.push(['Keşideci / borçlu',r.issuer||'—'],['Vade',fmt(r.due)||'—']);
+ let y=405;const step=ev?67:88;for(const [label,value] of fields){txt(label,80,y,33,true,'#111','left',490);txt(value,650,y,35,false,'#111','left',510);line(y+23);y+=step}
+ y+=15;g.strokeStyle=brand;g.lineWidth=3;g.beginPath();g.roundRect(80,y,1080,260,15);g.stroke();txt(pending?'EVRAK TUTARI':'TAHSİL EDİLEN TUTAR',620,y+53,33,true,'#666','center');txt(money(r.amount),620,y+132,70,true,brand,'center');const words=amountWords(r.amount).toLocaleLowerCase('tr-TR').split(' ').map(w=>w.charAt(0).toLocaleUpperCase('tr-TR')+w.slice(1)).join(' ');wrap('Yalnız '+words+' Türk Lirası',620,y+210,1000,39,true,'center');y+=315;
+ y=wrap(note,80,y,1080,34,true);if(r.desc)y=wrap('Açıklama: '+r.desc,80,y+8,1080,28);line(Math.min(y+25,1400));const sy=Math.min(Math.max(y+90,1370),1460);txt('TESLİM EDEN',350,sy,38,true,'#111','center',500);txt('TESLİM ALAN',890,sy,38,true,'#111','center',500);txt(customer,350,sy+55,34,false,'#111','center',500);txt(partner,890,sy+55,34,false,'#111','center',500);txt('İmza',350,1650,32,false,'#666','center');txt('Kaşe / İmza',890,1650,32,false,'#666','center');line(1705,brand,3);scrollTo(0,0)
 }
 function sitesPage(){
  return banner()+`<section class="stack"><button onclick="go('home')">Ana ekran</button><h2>Şantiyeler</h2>${db.sites.map(s=>`<button class="${s.id===db.active?'navy':''}" onclick="selectSite(${Number(s.id)})">${s.id===db.active?'✓ ':''}${esc(s.name)}</button>`).join('')}
@@ -385,7 +384,7 @@ function siteAction(a){
  save();render()
 }
 function settings(){
- return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP V1.0 · R8</span></section>'
+ return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP V1.0 · R9</span></section>'
 }
 function backup(){
  const a=document.createElement('a');
