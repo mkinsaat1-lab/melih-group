@@ -84,7 +84,7 @@ summary{cursor:pointer;font-weight:600}.filter[open] summary{margin-bottom:10px}
 .printOnly{display:none}
 @media print{
  .printOnly{display:inline}
- @page{size:A4;margin:11mm}
+ @page{size:A4 portrait;margin:11mm}
  body{background:white;max-width:none;margin:0;padding:0}
  nav,form,button:not(.big),.noprint,input,.filter{display:none!important}
  .hero,.hero .place,.hero h1,.homeBrand div,.bookTitle,.bookTitle .meta,.big,.big b,.hero .stat,.hero .stat b,.rate{background:white;color:#142337}
@@ -92,13 +92,14 @@ summary{cursor:pointer;font-weight:600}.filter[open] summary{margin-bottom:10px}
  .partner,.entry{border-left:5px solid var(--brand)}.bookTitle,.hero{padding:8px}.hero .topline{padding:0;margin:0 0 8px}
  main,.stack{display:block}main>* , .entry{margin-bottom:9px}.status{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+.compact{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}.compact button{min-height:36px;padding:4px 12px}.miniGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mini{padding:0 3px 7px;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:clamp(10px,3vw,13px);border-radius:9px}.miniName{display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--brand);color:white;width:calc(100% + 6px);height:54px;font-size:11px;line-height:1.2}.mini small{font-size:10px;line-height:1.15}.mini b{white-space:nowrap;font-size:clamp(10px,3vw,13px)}.positive{color:#096643}.negative{color:#a41e27}.capitalBig{background:#245A97}.salesBig{background:#16796A}.big{padding:10px 12px;color:white;font-size:1rem}.big b{font-size:1.12rem;margin-top:3px}nav{display:none}main{gap:7px}.printReport{display:none}.reportTable h3{background:var(--brand);color:white;padding:8px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.reportTable table{width:100%;border-collapse:collapse;font-size:12px}.reportTable td,.reportTable th{padding:6px;border-bottom:1px solid #ddd;text-align:left}.reportTable td:last-child{text-align:right}.reportTable p{padding-top:8px}@media print{.screenLedger,#ledger>section{display:none!important}.printReport{display:block}.reportTable{break-inside:auto}.reportTable tr{break-inside:avoid}.reportTable thead{display:table-header-group}.reportTable h3{break-after:avoid}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <nav aria-label="Ana menü" id="menu"></nav>
 <script>
-const P=['MELİH GROUP','ÇETİNKAYA MİMARLIK','KAPLAN İNŞAAT'], W=[.25,.25,.5], C=['#173c73','#69419b','#a65320'];
+const P=['MELİH GROUP','ÇETİNKAYA MİMARLIK','KAPLAN İNŞAAT'], W=[.25,.25,.5], C=['#194D91','#7948A5','#A65A28'];
 const key='melih-v1';
 const names={capital:'Sermaye',sale:'Satış',collection:'Tahsilat',received:'Satıştan alınan'};
 const headings={capital:'Sermaye yönetimi',sales:'Gayrimenkul satışları'};
@@ -126,21 +127,25 @@ db=db||{sites:[{id:1,name:'Yeni şantiye'}],active:1,records:[]};
 let page='home',book=null,edit=null,selected=null,formKind=null;
 function site(){return db.sites.find(s=>s.id===db.active)}
 function rows(t,i){return db.records.filter(r=>r.site===db.active&&r.type===t&&(i===undefined||r.partner===i))}
-function sum(t,i){return rows(t,i).reduce((a,r)=>a+r.amount,0)}
+function valid(r){return r.status!=='İade edildi'&&(r.type!=='collection'||r.kind!=='Evrak'||r.paid||r.status==='Tahsil edildi')} function sum(t,i){return rows(t,i).filter(valid).reduce((a,r)=>a+r.amount,0)}
 function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch(e){alert('Kayıt yapılamadı! Yedek alın.');return false}}
 function repaint(){render();scrollTo(0,0)}
 function go(p){
  page=p;selected=edit=formKind=null;book=null;repaint()
 }
-function printButton(label='PDF Paylaş'){return `<button class="navy wide pdf" onclick="window.print()">${icon('share')}${label}</button>`}
+function printBookAll(){window.print()}
+function printButton(label='PDF Paylaş'){return `<button class="navy wide pdf" onclick="${page==='book'?'printBookAll()':'window.print()'}">${icon('share')}${label}</button>`}
 function banner(){return '<header class="hero homeBrand"><h1>MELİH GROUP</h1><div>ORTAKLIK VE FİNANS YÖNETİMİ</div></header>'}
+function mini(group){const capital=group==='capital';return '<div class="miniGrid">'+P.map((n,i)=>{const a=sum(capital?'capital':'received',i),share=sum(capital?'capital':'collection')*W[i],diff=capital?a-share:share-a;return '<button class="mini" onclick="openBook(\''+group+'\','+i+')" style="--brand:'+C[i]+'"><span class="miniName">'+n+'<br>%'+W[i]*100+'</span><small>'+(capital?'Aktarılan sermaye':'Hak ediş')+'</small><b>'+money(capital?a:share)+'</b>'+(!capital?'<small>Aldığı</small><b>'+money(a)+'</b>':'')+'<small>'+(capital?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(capital&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div>'}
 function home(){
- return banner()+`<button class="big" onclick="go('sites')">AKTİF ŞANTİYE<b>${esc(site().name)}</b></button>
- <button class="big" onclick="go('capital')">SERMAYE YÖNETİMİ<b>${money(sum('capital'))}</b></button>
- <button class="big" onclick="go('sales')">GAYRİMENKUL SATIŞLARI<b>${money(sum('sale'))}</b></button>${printButton('Ana Sayfayı PDF Paylaş')}`
+ return '<header class="hero compact"><h1>MELİH GROUP</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><button class="big capitalBig" onclick="go(\'capital\')">SERMAYE YÖNETİMİ<b>'+money(sum('capital'))+'</b></button>'+mini('capital')+'<button class="big salesBig" onclick="go(\'sales\')">GAYRİMENKUL SATIŞLARI<b>Satış: '+money(sum('sale'))+'</b><b>Tahsilat: '+money(sum('collection'))+'</b></button>'+mini('sales')+'<button class="quiet wide" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP V1.0 · R4</div>'
+
 }
+function generalReport(){app.innerHTML=bookHeaderReport()+['capital','sales'].map(g=>reportTables(db.records.filter(r=>eligible(g,r)),g,null)).join('')+printButton('A4 dikey PDF / Yazdır')+'<button onclick="go(\'home\')">Ana ekran</button>'}
+function bookHeaderReport(){return '<header class="bookTitle"><h2>MELİH GROUP · GENEL RAPOR</h2><div>'+esc(site().name)+'</div></header>'}
+function reportTables(list,group,partner){const ids=partner===null?(group==='capital'?[0,1,2]:[-1,0,1,2]):[partner];return ids.map(i=>{const rr=list.filter(r=>i===-1?['sale','collection'].includes(r.type):r.partner===i&&(group==='capital'||r.type==='received'));return '<section class="reportTable" style="--brand:'+(C[i]||'#16796A')+'"><h3>'+ (i<0?'SATIŞ VE TAHSİLAT':P[i])+'</h3><table><thead><tr><th>Tarih</th><th>İşlem</th><th>Açıklama</th><th>Tutar</th></tr></thead><tbody>'+rr.map(r=>'<tr><td>'+esc(fmt(r.date)||'—')+'</td><td>'+esc(names[r.type]+' / '+(r.instrument||r.kind)+(r.status?' · '+r.status:''))+'</td><td>'+esc(summaryText(r))+'</td><td>'+money(r.amount)+'</td></tr>').join('')+'</tbody></table>'+kinds[group].filter(t=>rr.some(r=>r.type===t)).map(t=>'<p class="split"><b>'+names[t]+' toplamı</b><b>'+money(rr.filter(r=>r.type===t&&valid(r)).reduce((a,r)=>a+r.amount,0))+'</b></p>').join('')+'</section>'}).join('')+(partner===null?'<section>'+kinds[group].map(t=>'<p class="split"><b>GENEL '+names[t].toUpperCase()+'</b><b>'+money(list.filter(r=>r.type===t&&valid(r)).reduce((a,r)=>a+r.amount,0))+'</b></p>').join('')+'</section>':'')}
 function eligible(group,r,partner=null){
- return r.site===db.active&&kinds[group].includes(r.type)&&(partner===null||r.partner===partner)
+ return r.site===db.active&&kinds[group].includes(r.type)&&(partner===null||r.partner===partner&&(group==='capital'||r.type==='received'))
 }
 function dueCount(group,partner=null){
  return db.records.filter(r=>eligible(group,r,partner)&&r.kind==='Evrak'&&!r.paid).length
@@ -149,7 +154,7 @@ function overview(group){
  const capital=group==='capital',total=sum(capital?'capital':'sale'),n=dueCount(group);
  const collected=capital?0:sum('collection');
  const primary=capital?'Toplam sermaye':'Gayrimenkul satışları';
- let h=`<header class="hero">
+ let h=`<button onclick="go('home')">← Ana ekran</button><header class="hero">
    <div class="split topline"><h1>MELİH GROUP</h1><span class="place">${esc(site().name)}</span></div>
    <div class="split"><span>${primary}</span><b class="value">${money(total)}</b></div>
    ${capital?'':`<div class="split stat"><span>Tahsilat</span><b>${money(collected)}</b></div>
@@ -159,7 +164,7 @@ function overview(group){
  <button onclick="openBook('${group}',null,true)">Vadeli evraklar${n?' ('+n+')':''}</button></div>`;
  if(!capital)h+=`<div class="row"><button class="navy" onclick="startSale('sale')">Satış ekle</button><button class="gain" onclick="startSale('collection')">Tahsilat</button></div>`;
  return h+P.map((name,i)=>{
-  const given=sum(capital?'capital':'received',i),share=total*W[i],diff=given-share;
+  const given=sum(capital?'capital':'received',i),share=(capital?total:collected)*W[i],diff=given-share;
   const status=diff===0?'Dengede':money(Math.abs(diff))+(diff>0?' fazla':capital?' eksik':' alacak');
   const tone=diff===0?'even':capital?(diff<0?'minus':'plus'):(diff>0?'minus':'even');
   return `<section class="partner" style="--brand:${C[i]}">
@@ -213,8 +218,7 @@ function historyView(){
   const t=capital?'capital':'received';
   h+=`<button class="primary" style="--brand:${brand}" onclick="beginForm('${t}')">＋ ${entryNames[t]}</button>`
  }
- return h+`<div class="noprint"><select aria-label="Ortak" onchange="choosePartner(this.value)">
- <option value="">Tüm ortaklar</option>${partnerOptions(partner)}</select>
+ return h+`<div class="noprint">${partner===null?'<div class="row">'+P.map((n,i)=>'<button style="background:'+C[i]+';color:white" onclick="openBook(\''+group+'\','+i+')">'+n+'</button>').join('')+'</div>':''}
  ${capital?'':`<select aria-label="İşlem türü" onchange="book.kind=this.value;refreshList()"><option value="">Tüm işlemler</option>${filters.map(k=>`<option value="${k}" ${kind===k?'selected':''}>${names[k]}</option>`).join('')}</select>`}
  </div>
  <details class="filter" ${filterOpen?'open':''} ontoggle="if(book)book.filterOpen=this.open">
@@ -236,14 +240,14 @@ function matches(){
  const day=r=>String(due?r.due:r.date);
  return db.records.filter(r=>eligible(group,r,partner)&&(!due||r.kind==='Evrak')&&(!kind||kind===r.type)
  &&(!from||day(r)>=from)&&(!to||day(r)<=to)
- &&(!needle||[P[r.partner],names[r.type],summaryText(r),r.kind,money(r.amount),r.amount].join(' ').toLocaleLowerCase('tr-TR').includes(needle)))
+ &&(!needle||[P[r.partner],names[r.type],summaryText(r),r.issuer,r.kind,money(r.amount),r.amount].join(' ').toLocaleLowerCase('tr-TR').includes(needle)))
  .sort((a,b)=>(due?1:-1)*day(a).localeCompare(day(b))||b.id-a.id)
 }
 function ledger(){
  const list=matches(),due=book.due;
  let h=`<section class="stack"><div class="split"><h3><span class="noprint">${due?'Bekleyen tutar':'Toplamlar'}</span><span class="printOnly">${due?'Vadeli evraklar':'Hesap hareketleri'}</span></h3><span class="meta">${list.length} kayıt</span></div>`;
  if(book.from||book.to||book.q)h+=`<p class="note">${[book.from||book.to?(fmt(book.from)||'…')+' – '+(fmt(book.to)||'…'):'',esc(book.q)].filter(Boolean).join(' · ')}</p>`;
- if(!list.length)return h+'<p class="empty">'+(due?'Bu seçimde vadeli evrak yok.':'Bu seçimde hareket yok.')+'</p></section>';
+ if(!list.length)return h+'<p class="empty">Bu seçimde hareket yok.</p></section><div class="printReport">'+reportTables(db.records.filter(r=>eligible(book.group,r,book.partner)),book.group,book.partner)+'</div>';
  for(const kind of kinds[book.group]){
   const items=list.filter(r=>r.type===kind);
   if(!items.length)continue;
@@ -251,12 +255,12 @@ function ledger(){
   h+=`<p class="split totalLine"><span>${names[kind]}${due?'<span class="printOnly"> · bekleyen</span>':''}</span><b>${money(amount)}</b></p>`
  }
  h+='<small class="noprint">İşlem yapmak için bir kayıt seç.</small></section>';
- return h+list.map(entry).join('')
+ return h+'<div class="screenLedger">'+(book.partner===null?[-1,0,1,2].map(i=>{const rr=list.filter(r=>i===-1?book.group==='sales'&&r.type!=='received':r.partner===i&&(book.group==='capital'||r.type==='received'));return rr.length?'<h3 style="color:'+(C[i]||'#16796A')+'">'+(P[i]||'SATIŞ VE TAHSİLAT')+'</h3>'+rr.map(entry).join(''):''}).join(''):list.map(entry).join(''))+'</div><div class="row noprint"><button class="edit" '+(!selected?'disabled':'')+' onclick="changeRecord()">DÜZELT</button><button class="danger" '+(!selected?'disabled':'')+' onclick="deleteRecord()">SİL</button></div>'+(list.some(r=>r.id===selected&&r.type==='collection')?'<button class="primary noprint" onclick="receipt()">Makbuz</button>':'')+'<div class="printReport">'+reportTables(db.records.filter(r=>eligible(book.group,r,book.partner)),book.group,book.partner)+'</div>'
 }
 function selectEntry(id){selected=id;document.getElementById('ledger').innerHTML=ledger()}
 function entry(r){
  const id=Number(r.id),marked=selected===id,desc=summaryText(r),evrak=r.kind==='Evrak';
- const note=r.paid?'Ödendi':r.due<today()?'Vadesi geçti':r.due===today()?'Vadesi bugün':'Bekliyor';
+ const note=r.status==='İade edildi'?'İade edildi':r.paid?'Tahsil edildi':r.due<today()?'Vadesi geçti':r.due===today()?'Vadesi bugün':'Bekliyor';
  return `<section class="entry" style="--brand:${C[r.partner]}">
   <label><input type="radio" name="record" ${marked?'checked':''} onchange="selectEntry(${id})">
   <span class="info"><span class="split"><span class="who">${P[r.partner]}</span><span class="meta">${esc(fmt(r.date))}</span></span>
@@ -264,8 +268,8 @@ function entry(r){
   ${desc?`<span class="meta">${esc(desc)}</span>`:''}</span></label>
   ${evrak?`<div class="split dueLine"><span>Vade ${esc(fmt(r.due))}</span>
   <span class="status ${r.paid?'plus':r.due<=today()?'minus':'even'}">${note}</span>
-  ${(book.due||marked)?`<button class="${r.paid?'quiet':'gain'}" onclick="paid(${id})">${r.paid?'Geri al':'Ödendi'}</button>`:''}</div>`:''}
-  ${marked?`<div class="row noprint" style="margin-top:12px"><button class="edit" onclick="changeRecord()">Düzelt</button><button class="danger" onclick="deleteRecord()">Sil</button>${r.type==='collection'?'<button class="primary" onclick="receipt()">Makbuz</button>':''}</div>`:''}
+  ${(book.due||marked)?`<button class="${r.paid?'quiet':'gain'}" onclick="paid(${id})">${r.paid?'Geri al':'Tahsil edildi'}</button><button class="danger" onclick="returnInstrument(${id})">İade edildi</button>`:''}</div>`:''}
+
  </section>`
 }
 
@@ -281,7 +285,7 @@ function deleteRecord(){
 }
 function paid(id){
  const r=matches().find(x=>x.id===id&&x.kind==='Evrak');if(!r)return;
- r.paid=!r.paid;if(!save())r.paid=!r.paid;refreshList()
+ const old={...r};r.paid=!r.paid;r.status=r.paid?'Tahsil edildi':'Bekliyor';if(!save())Object.assign(r,old);refreshList()
 }
 function formView(){
  const t=formKind,existing=edit===null?null:db.records.find(x=>x.id===edit&&x.site===db.active&&x.type===t);
@@ -296,15 +300,16 @@ function formView(){
  <label>Telefon<input name="phone" type="tel" value="${esc(r.phone)}"></label>`:t==='collection'?`<label>Satış kaydı<select name="saleId" required>${sales.map(s=>`<option value="${Number(s.id)}" ${r.saleId===s.id?'selected':''}>${esc(s.unit)} – ${esc(s.customer)}</option>`).join('')}</select></label>`:''}
  ${t==='sale'?'<input type="hidden" name="kind" value="Nakit">':`<label>Ödeme şekli<select name="kind" onchange="toggleDue(this.form)"><option>Nakit</option><option ${r.kind==='Evrak'?'selected':''}>Evrak</option></select></label>`}
  <label>Tarih<input type="date" name="date" required value="${esc(r.date||today())}"></label>
- <label ${r.kind==='Evrak'?'':'hidden'}>Vade tarihi<input type="date" name="due" ${r.kind==='Evrak'?'required':''} value="${esc(r.due)}"></label>
+ <label ${r.kind==='Evrak'?'':'hidden'}>Evrak türü<select name="instrument"><option>Çek</option><option ${r.instrument==='Senet'?'selected':''}>Senet</option></select></label><label ${r.kind==='Evrak'?'':'hidden'}>Keşideci / borçlu<input name="issuer" value="${esc(r.issuer)}"></label><label ${r.kind==='Evrak'?'':'hidden'}>Vade tarihi<input type="date" name="due" ${r.kind==='Evrak'?'required':''} value="${esc(r.due)}"></label>
  <label>Açıklama<input name="desc" value="${esc(r.desc)}"></label>
  <label>Tutar (TL)<input name="amount" inputmode="numeric" required placeholder="Tutar (TL)" value="${r.amount?r.amount.toLocaleString('tr-TR'):''}" oninput="formatInput(this)"></label>
  <div class="row"><button type="button" class="quiet" onclick="showBook()">Vazgeç</button><button class="primary" type="submit">Kaydet</button></div></form>`;
  return h
 }
+function returnInstrument(id){const r=matches().find(x=>x.id===id&&x.kind==='Evrak');if(!r||!confirm('Evrak iade edilsin mi?'))return;const old={...r};r.status='İade edildi';r.paid=false;if(!save())Object.assign(r,old);refreshList()}
 function toggleDue(form){
  const evrak=form.elements.kind.value==='Evrak',field=form.elements.due;
- field.parentElement.hidden=!evrak;field.required=evrak
+ field.parentElement.hidden=!evrak;field.required=evrak;for(const n of ['instrument','issuer'])form.elements[n].parentElement.hidden=!evrak;form.elements.issuer.required=evrak
 }
 function formatInput(input){input.value=input.value.replace(/\D/g,'').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function submitRecord(e,t){
@@ -324,14 +329,15 @@ function submitRecord(e,t){
   if(!s||rows('collection').filter(x=>x.saleId===s.id&&x.id!==edit).reduce((a,x)=>a+x.amount,0)+amount>s.amount)return alert('Satış bedeli aşılıyor veya satış yok')
  }
  if(t==='sale'&&edit!==null&&rows('collection').filter(x=>x.saleId===edit).reduce((a,x)=>a+x.amount,0)>amount)return alert('Tahsilat toplamından düşük olamaz');
- if(db.records.some(x=>x.id!==edit&&x.site===r.site&&x.type===t&&x.partner===r.partner&&x.date===r.date&&x.amount===amount&&x.desc===r.desc&&x.saleId===r.saleId&&x.unit===r.unit))return alert('Aynı kayıt mevcut');
+ if(db.records.some(x=>x.id!==edit&&x.site===r.site&&x.type===t&&x.partner===r.partner&&x.date===r.date&&x.amount===amount)&&!confirm('Aynı ortak, tarih ve tutarda kayıt var. Devam edilsin mi?'))return;
+ if(!confirm(P[p]+' · '+names[t]+' · '+money(amount)+' — Kaydedilsin mi?'))return;
  const original=db.records;
  db.records=edit===null?[...original,r]:original.map(x=>x.id===edit?r:x);
  if(!save()){db.records=original;return}
  if(book.kind&&book.kind!==t)book.kind=t;
  if(r.kind!=='Evrak')book.due=false;
  book.from=book.to=book.q='';book.filterOpen=false;
- showBook()
+ showBook();alert('Kaydedildi — bu cihazda.')
 }
 function receipt(){
  const r=chosen();if(!r||r.type!=='collection')return;
@@ -343,7 +349,7 @@ function receipt(){
  </section>${printButton('PDF / Yazdır')}<button onclick="render()">Geri</button>`;scrollTo(0,0)
 }
 function sitesPage(){
- return banner()+`<section class="stack"><h2>Şantiyeler</h2>${db.sites.map(s=>`<button class="${s.id===db.active?'navy':''}" onclick="selectSite(${Number(s.id)})">${s.id===db.active?'✓ ':''}${esc(s.name)}</button>`).join('')}
+ return banner()+`<section class="stack"><button onclick="go('home')">Ana ekran</button><h2>Şantiyeler</h2>${db.sites.map(s=>`<button class="${s.id===db.active?'navy':''}" onclick="selectSite(${Number(s.id)})">${s.id===db.active?'✓ ':''}${esc(s.name)}</button>`).join('')}
  <div class="row"><button class="gain" onclick="siteAction(0)">Ekle</button><button class="edit" onclick="siteAction(1)">Düzelt</button><button class="danger" onclick="siteAction(2)">Sil</button></div></section>`
 }
 function selectSite(id){if(!db.sites.some(s=>s.id===id))return;db.active=id;save();render()}
@@ -360,7 +366,7 @@ function siteAction(a){
  save();render()
 }
 function settings(){
- return banner()+'<section class="stack"><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP V1.1</span></section>'
+ return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP V1.0 · R4</span></section>'
 }
 function backup(){
  const a=document.createElement('a');
@@ -390,7 +396,7 @@ let timer;
 function idle(){clearTimeout(timer);timer=setTimeout(()=>go('home'),600000)}
 ['click','input','touchstart'].forEach(e=>document.addEventListener(e,idle));
 idle();render();
-if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script>
 </body>
 </html>
