@@ -254,7 +254,7 @@ function ledger(){
   h+=`<p class="split totalLine"><span>${names[kind]}${due?'<span class="printOnly"> · bekleyen</span>':''}</span><b>${money(amount)}</b></p>`
  }
  h+='<small class="noprint">İşlem yapmak için bir kayıt seç.</small></section>';
- return h+'<div class="screenLedger">'+(book.partner===null?[-1,0,1,2].map(i=>{const rr=list.filter(r=>i===-1?book.group==='sales'&&r.type!=='received':r.partner===i&&(book.group==='capital'||r.type==='received'));return rr.length?'<h3 style="color:'+(C[i]||'#16796A')+'">'+(P[i]||'SATIŞ VE TAHSİLAT')+'</h3>'+rr.map(entry).join(''):''}).join(''):list.map(entry).join(''))+'</div><div class="printReport">'+reportTables(list,book.group,book.partner)+'</div>'
+ return h+'<div class="screenLedger">'+(book.partner===null?[-1,0,1,2].map(i=>{const rr=list.filter(r=>i===-1?book.group==='sales'&&r.type!=='received':r.partner===i&&(book.group==='capital'||r.type==='received'));return rr.length?'<h3 style="color:'+(C[i]||'#16796A')+'">'+(P[i]||'SATIŞ VE TAHSİLAT')+'</h3>'+rr.map(entry).join(''):''}).join(''):list.map(entry).join(''))+'</div><div class="row noprint"><button class="edit" '+(!selected?'disabled':'')+' onclick="changeRecord()">DÜZELT</button><button class="danger" '+(!selected?'disabled':'')+' onclick="deleteRecord()">SİL</button></div>'+(list.some(r=>r.id===selected&&r.type==='collection')?'<button class="primary noprint" onclick="receipt()">Makbuz</button>':'')+'<div class="printReport">'+reportTables(list,book.group,book.partner)+'</div>'
 }
 function selectEntry(id){selected=id;document.getElementById('ledger').innerHTML=ledger()}
 function entry(r){
@@ -268,7 +268,7 @@ function entry(r){
   ${evrak?`<div class="split dueLine"><span>Vade ${esc(fmt(r.due))}</span>
   <span class="status ${r.paid?'plus':r.due<=today()?'minus':'even'}">${note}</span>
   ${(book.due||marked)?`<button class="${r.paid?'quiet':'gain'}" onclick="paid(${id})">${r.paid?'Geri al':'Tahsil edildi'}</button><button class="danger" onclick="returnInstrument(${id})">İade edildi</button>`:''}</div>`:''}
-  ${marked?`<div class="row noprint" style="margin-top:12px"><button class="edit" onclick="changeRecord()">Düzelt</button><button class="danger" onclick="deleteRecord()">Sil</button>${r.type==='collection'?'<button class="primary" onclick="receipt()">Makbuz</button>':''}</div>`:''}
+
  </section>`
 }
 
