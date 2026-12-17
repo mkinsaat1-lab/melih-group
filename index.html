@@ -121,7 +121,7 @@ body:has(#app>.homeColumns){min-height:100dvh;display:flex;flex-direction:column
 .homeColumns .homeSummary{flex:none}
 #app:has(>.homeColumns)>.version{margin-top:0}
 }
-</style></head>
+</style><style>@media screen{.ledgerBalance{display:grid;gap:7px}.ledgerBalance strong{font-size:clamp(25px,7vw,36px);color:#142337}.ledgerBalance .row>div{background:white;border-radius:12px;padding:10px;display:grid;gap:2px}.ledgerBalance b{font-size:clamp(15px,4.4vw,21px)}.ledgerBalance small{color:#52647a}.screenLedger{display:grid;gap:9px}.screenLedger .entry{padding:15px 12px;border:1px solid transparent;border-left:6px solid var(--brand);box-shadow:none}.screenLedger .entry:has(input:checked){border-color:var(--brand);outline:2px solid var(--brand);outline-offset:-2px}.entry input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}.entry label:focus-within{outline:2px solid var(--brand)}.entry .number{color:var(--brand);font-size:clamp(22px,6vw,30px)}.entry .desc{font-size:17px;font-weight:700}.entry .info{gap:8px}.ledgerActions{position:sticky;bottom:0;z-index:5;background:#f2f4f7;padding:7px 0 max(7px,env(safe-area-inset-bottom))}.ledgerActions button{min-height:52px;color:white;font-size:17px}.ledgerActions .edit{background:#ad6818}.ledgerActions .danger{background:#b82020}.ledgerHeading{text-align:center;font-weight:800;font-size:18px}.ledgerNew{min-height:52px;text-align:left;font-size:17px}.screenLedger .dueLine{margin-top:5px;padding-top:5px}}@media print{.ledgerBalance,.ledgerHeading{display:none!important}}</style></head>
 <body>
 <main id="app"></main>
 <nav aria-label="Ana menü" id="menu"></nav>
@@ -166,7 +166,7 @@ function banner(){return '<header class="hero homeBrand"><h1>MELİH GROUP FİNAN
 function mini(group){const capital=group==='capital';return '<div class="miniGrid">'+P.map((n,i)=>{const a=sum(capital?'capital':'received',i),share=sum(capital?'capital':'collection')*W[i],diff=capital?a-share:share-a;return '<button class="mini" onclick="openBook(\''+group+'\','+i+')" style="--brand:'+C[i]+'"><span class="miniName">'+n+'<br>%'+W[i]*100+'</span><small>'+(capital?'Aktarılan sermaye':'Hak ediş')+'</small><b>'+money(capital?a:share)+'</b>'+(!capital?'<small>Aldığı</small><b>'+money(a)+'</b>':'')+'<small>'+(capital?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(capital&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div>'}
 function home(){
  const panel=(group)=>{const cap=group==='capital';const total=sum(cap?'capital':'sale');return '<div class="homePanel '+(cap?'homeCap':'homeSale')+'"><button class="homeAction" onclick="go(\''+group+'\')">'+(cap?'SERMAYE İŞLEMLERİ':'SATIŞ İŞLEMLERİ')+' ›</button><div class="homePartnerGrid">'+P.map((n,i)=>{const a=sum(cap?'capital':'received',i),share=sum(cap?'capital':'collection')*W[i],diff=cap?a-share:share-a;return '<button class="homePartner" onclick="openBook(\''+group+'\','+i+')"><strong style="background:'+C[i]+'">'+['MELİH','ÇETİNKAYA','KAPLAN'][i]+' %'+W[i]*100+'</strong><small>'+(cap?'Verilen sermaye':'Aldığı ödeme')+'</small><b>'+money(a)+'</b><small>'+(cap?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(cap&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div><div class="homeTotal"><strong>'+(cap?'TOPLAM SERMAYE':'TOPLAM SATIŞ')+'</strong><b>'+money(total)+'</b></div>'+(cap?'':'<div class="homeSummary"><small>Tahsilat</small><b>'+money(sum('collection'))+'</b><small>Kalan tahsilat</small><b>'+money(sum('sale')-sum('collection'))+'</b></div>')+'</div>'};
- return '<header class="hero compact"><h1>MELİH GROUP FİNANS</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><div class="homeColumns">'+panel('capital')+panel('sales')+'</div><button class="quiet wide homePdf" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP FİNANS V1.0 · R37</div>';
+ return '<header class="hero compact"><h1>MELİH GROUP FİNANS</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><div class="homeColumns">'+panel('capital')+panel('sales')+'</div><button class="quiet wide homePdf" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version">MELİH GROUP FİNANS V1.0 · R38</div>';
 }
 let generalPDF=null;
 function downloadPDF(file){const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000)}
@@ -285,7 +285,7 @@ function historyView(){
  const capital=group==='capital',n=dueCount(group,partner);
  const filters=kinds[group].filter(k=>!due||k!=='sale');
  const brand=partner===null?C[0]:C[partner];
- let h=bookHeader()+`
+ let h=bookHeader()+balancePanel()+`
  <div class="row switch noprint" style="--brand:${brand}">
   <button class="${!due?'on':''}" aria-pressed="${!due}" onclick="switchTab(false)">Hesap hareketleri</button>
   <button class="${due?'on':''}" aria-pressed="${due}" onclick="switchTab(true)">Vadeli evraklar${n?' ('+n+')':''}</button>
@@ -293,7 +293,7 @@ function historyView(){
  if(!due){
   if(!capital&&partner===null)h+=`<div class="row"><button class="navy" onclick="beginForm('sale')">Satış ekle</button><button class="gain" onclick="beginForm('collection')">Tahsilat ekle</button></div>`;
   const t=capital?'capital':'received';
-  h+=`<button class="primary" style="--brand:${brand}" onclick="beginForm('${t}')">＋ ${entryNames[t]}</button>`
+  h+=`<button class="primary ledgerNew" style="--brand:${brand}" onclick="beginForm('${t}')">＋ YENİ GİRİŞ · ${entryNames[t]}</button>`
  }
  return h+`<div class="noprint">${partner===null?'<div class="row">'+P.map((n,i)=>'<button style="background:'+C[i]+';color:white" onclick="openBook(\''+group+'\','+i+')">'+n+'</button>').join('')+'</div>':''}
  ${capital?'':`<select aria-label="İşlem türü" onchange="book.kind=this.value;refreshList()"><option value="">Tüm işlemler</option>${filters.map(k=>`<option value="${k}" ${kind===k?'selected':''}>${names[k]}</option>`).join('')}</select>`}
@@ -320,6 +320,14 @@ function matches(){
  &&(!needle||[P[r.partner],names[r.type],summaryText(r),r.issuer,r.kind,money(r.amount),r.amount].join(' ').toLocaleLowerCase('tr-TR').includes(needle)))
  .sort((a,b)=>(due?1:-1)*day(a).localeCompare(day(b))||b.id-a.id)
 }
+function balancePanel(){
+ const {group,partner,due}=book;
+ const type=group==='capital'?'capital':partner===null?'collection':'received';
+ const rr=db.records.filter(r=>eligible(group,r,partner)&&r.type===type&&r.status!=='İade edildi'&&(!due||r.kind==='Evrak'&&!r.paid));
+ const cash=rr.filter(r=>r.kind!=='Evrak'||r.paid||r.status==='Tahsil edildi').reduce((a,r)=>a+r.amount,0);
+ const ev=rr.filter(r=>r.kind==='Evrak'&&!r.paid&&r.status!=='Tahsil edildi').reduce((a,r)=>a+r.amount,0);
+ return '<div class="ledgerBalance noprint"><small>'+ (due?'Bekleyen evrak':group==='capital'?'Toplam sermaye':partner===null?'Toplam alınan tahsilat ve evrak':'Ortağın aldığı toplam')+'</small><strong>'+money(cash+ev)+'</strong><div class="row"><div>Nakit / tahsil edilen<b>'+money(cash)+'</b></div><div>Bekleyen evrak<b>'+money(ev)+'</b></div></div></div>';
+}
 function ledger(){
  const list=matches(),due=book.due;
  let h=`<section class="stack"><div class="split"><h3><span class="noprint">${due?'Bekleyen tutar':'Toplamlar'}</span><span class="printOnly">${due?'Vadeli evraklar':'Hesap hareketleri'}</span></h3><span class="meta">${list.length} kayıt</span></div>`;
@@ -332,17 +340,16 @@ function ledger(){
   h+=`<p class="split totalLine"><span>${names[kind]}${due?'<span class="printOnly"> · bekleyen</span>':''}</span><b>${money(amount)}</b></p>`
  }
  h+='<small class="noprint">İşlem yapmak için bir kayıt seç.</small></section>';
- return h+'<div class="screenLedger">'+(book.partner===null?[-1,0,1,2].map(i=>{const rr=list.filter(r=>i===-1?book.group==='sales'&&r.type!=='received':r.partner===i&&(book.group==='capital'||r.type==='received'));return rr.length?'<h3 style="color:'+(C[i]||'#16796A')+'">'+(P[i]||'SATIŞ VE TAHSİLAT')+'</h3>'+rr.map(entry).join(''):''}).join(''):list.map(entry).join(''))+'</div><div class="row noprint"><button class="edit" '+(!selected?'disabled':'')+' onclick="changeRecord()">DÜZELT</button><button class="danger" '+(!selected?'disabled':'')+' onclick="deleteRecord()">SİL</button></div>'+(list.some(r=>r.id===selected&&r.type==='collection')?'<button class="primary noprint" onclick="receipt()">Makbuz</button>':'')+'<div class="printReport">'+reportTables(db.records.filter(r=>eligible(book.group,r,book.partner)),book.group,book.partner)+'</div>'
+ return h+'<h3 class="ledgerHeading noprint">HESAP HAREKETLERİ</h3><div class="screenLedger">'+(book.partner===null?[-1,0,1,2].map(i=>{const rr=list.filter(r=>i===-1?book.group==='sales'&&r.type!=='received':r.partner===i&&(book.group==='capital'||r.type==='received'));return rr.length?'<h3 style="color:'+(C[i]||'#16796A')+'">'+(P[i]||'SATIŞ VE TAHSİLAT')+'</h3>'+rr.map(entry).join(''):''}).join(''):list.map(entry).join(''))+'</div><div class="row noprint ledgerActions"><button class="edit" '+(!selected?'disabled':'')+' onclick="changeRecord()">DÜZELT</button><button class="danger" '+(!selected?'disabled':'')+' onclick="deleteRecord()">SİL</button></div>'+(list.some(r=>r.id===selected&&r.type==='collection')?'<button class="primary noprint" onclick="receipt()">Makbuz</button>':'')+'<div class="printReport">'+reportTables(db.records.filter(r=>eligible(book.group,r,book.partner)),book.group,book.partner)+'</div>'
 }
-function selectEntry(id){selected=id;document.getElementById('ledger').innerHTML=ledger()}
+function selectEntry(id){const y=window.scrollY;selected=id;document.getElementById('ledger').innerHTML=ledger();window.scrollTo(0,y)}
 function entry(r){
  const id=Number(r.id),marked=selected===id,desc=summaryText(r),evrak=r.kind==='Evrak';
  const note=r.status==='İade edildi'?'İade edildi':r.paid?'Tahsil edildi':r.due<today()?'Vadesi geçti':r.due===today()?'Vadesi bugün':'Bekliyor';
  return `<section class="entry" style="--brand:${C[r.partner]}">
   <label><input type="radio" name="record" ${marked?'checked':''} onchange="selectEntry(${id})">
-  <span class="info"><span class="split"><span class="who">${P[r.partner]}</span><span class="meta">${esc(fmt(r.date))}</span></span>
-  <span class="split"><span>${names[r.type]}${r.type==='sale'?'':' · '+esc(r.kind)}</span><b class="number">${money(r.amount)}</b></span>
-  ${desc?`<span class="meta">${esc(desc)}</span>`:''}</span></label>
+  <span class="info"><span class="split"><b class="number">${money(r.amount)}</b><span class="meta">${esc(fmt(r.date))}</span></span>
+  <span class="desc">${esc(desc||names[r.type])}</span><span class="meta">${P[r.partner]} · ${names[r.type]}${r.type==='sale'?'':' · '+esc(r.kind)}</span></span></label>
   ${evrak?`<div class="split dueLine"><span>Vade ${esc(fmt(r.due))}</span>
   <span class="status ${r.paid?'plus':r.due<=today()?'minus':'even'}">${note}</span>
   ${(book.due||marked)?`<button class="${r.paid?'quiet':'gain'}" onclick="paid(${id})">${r.paid?'Geri al':'Tahsil edildi'}</button><button class="danger" onclick="returnInstrument(${id})">İade edildi</button>`:''}</div>`:''}
@@ -463,7 +470,7 @@ function siteAction(a){
  save();render()
 }
 function settings(){
- return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP FİNANS V1.0 · R37</span></section>'
+ return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler yalnızca bu cihazda saklanır.</p><span class="version">MELİH GROUP FİNANS V1.0 · R38</span></section>'
 }
 function backup(){
  const a=document.createElement('a');
