@@ -7,11 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MELİH GROUP FİNANS">
 <meta name="theme-color" content="#142337">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=56">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=56">
 <link rel="manifest" href="manifest.json">
 <!-- Her yayında melih-build numarasını artırın. -->
-<meta name="melih-build" content="55">
+<meta name="melih-build" content="56">
 <title>MELİH GROUP FİNANS</title>
 <style>
 *{box-sizing:border-box}
@@ -123,7 +123,103 @@ body:has(#app>.homeColumns){min-height:100dvh;display:flex;flex-direction:column
 .homeColumns .homeSummary{flex:none}
 #app:has(>.homeColumns)>.version{margin-top:0}
 }
-</style><style>@media screen{.ledgerBalance{display:grid;gap:7px}.ledgerBalance strong{font-size:clamp(25px,7vw,36px);color:#142337}.ledgerBalance .row>div{background:white;border-radius:12px;padding:10px;display:grid;gap:2px}.ledgerBalance b{font-size:clamp(15px,4.4vw,21px)}.ledgerBalance small{color:#52647a}.screenLedger{display:grid;gap:9px}.screenLedger .entry{padding:15px 12px;border:1px solid transparent;border-left:6px solid var(--brand);box-shadow:none}.screenLedger .entry:has(input:checked){border-color:var(--brand);outline:2px solid var(--brand);outline-offset:-2px}.entry input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}.entry label:focus-within{outline:2px solid var(--brand)}.entry .number{color:var(--brand);font-size:clamp(22px,6vw,30px)}.entry .desc{font-size:17px;font-weight:700}.entry .info{gap:8px}.ledgerActions{position:sticky;bottom:0;z-index:5;background:#f2f4f7;padding:7px 0 max(7px,env(safe-area-inset-bottom))}.ledgerActions button{min-height:52px;color:white;font-size:17px}.ledgerActions .edit{background:#ad6818}.ledgerActions .danger{background:#b82020}.ledgerHeading{text-align:center;font-weight:800;font-size:18px}.ledgerNew{min-height:52px;text-align:left;font-size:17px}.screenLedger .dueLine{margin-top:5px;padding-top:5px}}@media print{.ledgerBalance,.ledgerHeading{display:none!important}}</style><style>@media screen{body[data-screen="book"]{padding-bottom:calc(90px + env(safe-area-inset-bottom))}body[data-screen="book"] .ledgerActions{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,680px);padding:8px 12px max(8px,env(safe-area-inset-bottom));box-shadow:0 -2px 12px #14233718}body[data-screen="book"] .screenBrand:after{content:" · R54";font-size:11px}}</style><style>@media screen{body[data-screen="book"]:has(.ledgerNew){height:100dvh;overflow:hidden;padding:8px 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column}body[data-screen="book"]:has(.ledgerNew) #app{display:flex;flex-direction:column;flex:1;min-height:0;gap:6px;overflow:hidden}body[data-screen="book"]:has(.ledgerNew) #app>*{flex-shrink:0}body[data-screen="book"]:has(.ledgerNew) #ledger{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;gap:5px}body[data-screen="book"]:has(.ledgerNew) #ledger>section{padding:6px 10px;flex-shrink:0}body[data-screen="book"]:has(.ledgerNew) .screenLedger{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;-webkit-overflow-scrolling:touch}body[data-screen="book"]:has(.ledgerNew) .ledgerActions{position:static;transform:none;width:100%;flex-shrink:0;padding:3px 0;box-shadow:none}body[data-screen="book"]:has(.ledgerNew) .bookTitle{padding:8px 12px}body[data-screen="book"]:has(.ledgerNew) .ledgerBalance{gap:3px}body[data-screen="book"]:has(.ledgerNew) .ledgerBalance .row>div{padding:6px 9px}body[data-screen="book"]:has(.ledgerNew) .ledgerBalance strong{line-height:1.1}body[data-screen="book"]:has(.ledgerNew) .ledgerHeading{font-size:15px}body[data-screen="book"]:has(.ledgerNew) .screenBrand{padding:5px}body[data-screen="book"]:has(.ledgerNew) #ledger>section .empty{padding:8px}} </style><style>@media screen{body[data-screen="book"]:has(.ledgerNew) .screenLedger{display:flex;flex-direction:column}body[data-screen="book"]:has(.ledgerNew) .screenLedger>*{flex-shrink:0}body[data-screen="book"]:has(.ledgerNew) #ledger>section:has(+.ledgerHeading){display:none}body[data-screen="book"]:has(.ledgerNew) .ledgerHeading{flex-shrink:0}}</style><style>@media screen{button{font-weight:750!important}button.gain{background:#16834b!important;color:white!important}button.edit{background:#a96509!important;color:white!important}button.danger{background:#b82d35!important;color:white!important}button.navy,button.pdf{background:#183c73!important;color:white!important}button.primary{background:#17643c;color:white}button:disabled{opacity:.48!important}button.receiptAction{width:100%;min-height:38px;flex-shrink:0;letter-spacing:.3px} .ledgerActions button{flex:1;min-height:36px}}</style><style>#cloudGate button{background:#eac77f!important;color:#142337!important;font-weight:800!important;min-height:48px}#cloudGate input{background:#fff!important;color:#142337!important;min-height:48px}#cloudGate button:disabled{opacity:.6}</style></head>
+</style><style>@media screen{.ledgerBalance{display:grid;gap:7px}.ledgerBalance strong{font-size:clamp(25px,7vw,36px);color:#142337}.ledgerBalance .row>div{background:white;border-radius:12px;padding:10px;display:grid;gap:2px}.ledgerBalance b{font-size:clamp(15px,4.4vw,21px)}.ledgerBalance small{color:#52647a}.screenLedger{display:grid;gap:9px}.screenLedger .entry{padding:15px 12px;border:1px solid transparent;border-left:6px solid var(--brand);box-shadow:none}.screenLedger .entry:has(input:checked){border-color:var(--brand);outline:2px solid var(--brand);outline-offset:-2px}.entry input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}.entry label:focus-within{outline:2px solid var(--brand)}.entry .number{color:var(--brand);font-size:clamp(22px,6vw,30px)}.entry .desc{font-size:17px;font-weight:700}.entry .info{gap:8px}.ledgerActions{position:sticky;bottom:0;z-index:5;background:#f2f4f7;padding:7px 0 max(7px,env(safe-area-inset-bottom))}.ledgerActions button{min-height:52px;color:white;font-size:17px}.ledgerActions .edit{background:#ad6818}.ledgerActions .danger{background:#b82020}.ledgerHeading{text-align:center;font-weight:800;font-size:18px}.ledgerNew{min-height:52px;text-align:left;font-size:17px}.screenLedger .dueLine{margin-top:5px;padding-top:5px}}@media print{.ledgerBalance,.ledgerHeading{display:none!important}}</style><style>@media screen{body[data-screen="book"]{padding-bottom:calc(90px + env(safe-area-inset-bottom))}body[data-screen="book"] .ledgerActions{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,680px);padding:8px 12px max(8px,env(safe-area-inset-bottom));box-shadow:0 -2px 12px #14233718}body[data-screen="book"] .screenBrand:after{content:" · R56";font-size:11px}}</style><style>@media screen{body[data-screen="book"]:has(.ledgerNew){height:100dvh;overflow:hidden;padding:8px 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column}body[data-screen="book"]:has(.ledgerNew) #app{display:flex;flex-direction:column;flex:1;min-height:0;gap:6px;overflow:hidden}body[data-screen="book"]:has(.ledgerNew) #app>*{flex-shrink:0}body[data-screen="book"]:has(.ledgerNew) #ledger{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden;gap:5px}body[data-screen="book"]:has(.ledgerNew) #ledger>section{padding:6px 10px;flex-shrink:0}body[data-screen="book"]:has(.ledgerNew) .screenLedger{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;align-content:start;-webkit-overflow-scrolling:touch}body[data-screen="book"]:has(.ledgerNew) .ledgerActions{position:static;transform:none;width:100%;flex-shrink:0;padding:3px 0;box-shadow:none}body[data-screen="book"]:has(.ledgerNew) .bookTitle{padding:8px 12px}body[data-screen="book"]:has(.ledgerNew) .ledgerBalance{gap:3px}body[data-screen="book"]:has(.ledgerNew) .ledgerBalance .row>div{padding:6px 9px}body[data-screen="book"]:has(.ledgerNew) .ledgerBalance strong{line-height:1.1}body[data-screen="book"]:has(.ledgerNew) .ledgerHeading{font-size:15px}body[data-screen="book"]:has(.ledgerNew) .screenBrand{padding:5px}body[data-screen="book"]:has(.ledgerNew) #ledger>section .empty{padding:8px}} </style><style>@media screen{body[data-screen="book"]:has(.ledgerNew) .screenLedger{display:flex;flex-direction:column}body[data-screen="book"]:has(.ledgerNew) .screenLedger>*{flex-shrink:0}body[data-screen="book"]:has(.ledgerNew) #ledger>section:has(+.ledgerHeading){display:none}body[data-screen="book"]:has(.ledgerNew) .ledgerHeading{flex-shrink:0}}</style><style>@media screen{button{font-weight:750!important}button.gain{background:#16834b!important;color:white!important}button.edit{background:#a96509!important;color:white!important}button.danger{background:#b82d35!important;color:white!important}button.navy,button.pdf{background:#183c73!important;color:white!important}button.primary{background:#17643c;color:white}button:disabled{opacity:.48!important}button.receiptAction{width:100%;min-height:38px;flex-shrink:0;letter-spacing:.3px} .ledgerActions button{flex:1;min-height:36px}}</style><style>#cloudGate button{background:#eac77f!important;color:#142337!important;font-weight:800!important;min-height:48px}#cloudGate input{background:#fff!important;color:#142337!important;min-height:48px}#cloudGate button:disabled{opacity:.6}</style><style>
+@media screen{
+:root{--mg-navy:#102942;--mg-gold:#e5c588;--mg-bg:#deebf3}
+body:has(.mgHome){padding:8px 8px max(8px,env(safe-area-inset-bottom));background:var(--mg-bg);min-height:100dvh}
+#app:has(>.mgHome){display:block}
+.mgHome{display:flex;flex-direction:column;gap:8px;min-height:calc(100dvh - 16px - env(safe-area-inset-bottom));color:#172f47}
+.mgHeader{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;background:#102942;color:white;border-bottom:2px solid #c3a369;min-width:0}
+.mgHeader .mgLogo{width:38px;height:38px;object-fit:cover;border-radius:8px;flex:none}
+.mgHeader .mgBrand{flex:1;min-width:0}
+.mgHeader .mgBrand strong{display:block;font-size:clamp(14px,4.1vw,17px);color:#fff;letter-spacing:.35px;overflow-wrap:normal;line-height:1.2}
+.mgHeader .mgBrand small{font-size:10px;letter-spacing:2px;color:#e5c588}
+.mgHeader button{min-height:37px;padding:7px 8px;background:#294b69!important;color:white!important;border:1px solid #58748d;border-radius:7px;font-size:12px;flex:none}
+.mgSiteSelect{background:#c8dbea;color:#1e3c55;min-height:36px!important;margin:0!important;padding:5px 9px!important;border-color:#a8c2d6;font-size:13px}
+.mgBalance{background:linear-gradient(120deg,#142c44,#315a79);color:white;border:1px solid #bfa264;border-radius:12px;padding:11px 13px}
+.mgBalanceTitle{display:flex;align-items:center;justify-content:space-between;color:#e7cb90;font-size:13px;font-weight:700}
+.mgBalanceValue{font-size:clamp(25px,8vw,34px);font-weight:800;color:#f4d78f;letter-spacing:-.7px;line-height:1.15;overflow-wrap:anywhere;margin:4px 0 8px}
+.mgBalanceValue small{color:#f4d78f;font-size:16px}
+.mgBalanceSplit{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mgBalanceSplit>div{padding:6px 8px;border-radius:7px;display:flex;flex-direction:column;gap:2px;background:#217357;min-width:0}
+.mgBalanceSplit>div+div{background:#2b668e}
+.mgBalanceSplit small{color:#e7f1f5;font-size:10px}
+.mgBalanceSplit strong{font-size:clamp(14px,4.3vw,17px);line-height:1.12;overflow-wrap:anywhere}
+.mgSectionTitle{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:14px;margin:2px 0 0;color:#223e57;font-weight:800}
+.mgSectionTitle small{color:#4a647c;font-size:10px}
+.mgPartners{display:flex;flex-direction:column;gap:7px;flex:1}
+.mgPartner{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;border:none;box-shadow:0 2px 5px #152c431f;padding:0 0 6px;overflow:hidden;border-radius:10px;color:#18344b;text-align:left;min-height:90px;flex:1;max-width:100%}
+.mgPartner .mgPartnerHead{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:5px 9px;min-width:0;color:white}
+.mgPartnerHead>strong{font-size:clamp(12px,3.75vw,15px);font-weight:800;line-height:1.12;min-width:0}
+.mgPartnerHead .mgShare{padding:3px 6px;display:flex;align-items:center;gap:4px;border-radius:6px;background:#ffffff24;color:#fff;flex:none}
+.mgShare small{color:white;font-size:8px;line-height:1.02;text-align:center}
+.mgShare b{font-size:22px;line-height:1;font-weight:850}
+.mgPartner.p0{background:#dfbe72}.p0 .mgPartnerHead{background:#8b6320}
+.mgPartner.p1{background:#83b59d}.p1 .mgPartnerHead{background:#1b644a}
+.mgPartner.p2{background:#ce9090}.p2 .mgPartnerHead{background:#943e48}
+.mgMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 6px}
+.mgMetric{border-radius:7px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;color:#142337;text-align:center}
+.mgMetric small{font-size:clamp(9px,2.6vw,11px);font-weight:700;line-height:1.05;color:inherit}
+.mgMetric strong{display:block;max-width:100%;width:100%;font-size:clamp(14px,4.4vw,17px);font-weight:800;letter-spacing:-.65px;line-height:1.12;overflow-wrap:normal;white-space:nowrap}
+.mgMetric.target{background:#f7e9bd;color:#654311}.mgMetric.paid{background:#d8ebff;color:#124873}
+.mgMetric.pos{background:#dcf6d9;color:#176138}.mgMetric.neg{background:#ffe2e2;color:#981f2c}.mgMetric.zero{background:#e3eaf0;color:#43566a}
+.mgActions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mgActions button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:7px 9px;font-size:clamp(12px,3.5vw,14px);line-height:1.12;color:white;border:0;border-radius:9px}
+.mgActionCapital{background:#22735b!important}.mgActionSales{background:#2d6594!important}.mgActionEvrak{background:#6b548d!important}
+.mgSiteBtn{display:flex;align-items:center;justify-content:center;background:#575f92;color:white;border:0;min-height:36px;padding:5px 10px;font-size:13px;border-radius:8px}
+.mgHome .version{margin:0;font-size:10px;color:#347359}
+.mgOverview{display:flex;flex-direction:column;gap:9px;background:#deebf3;padding-bottom:5px}
+.mgOverview .mgHeader{justify-content:space-between}.mgOverview .mgHeader .mgBrand{text-align:center}
+.mgOverview .mgBalance{padding:13px}.mgOverview .mgBalanceValue{font-size:clamp(24px,7.5vw,34px)}
+.mgOverview .mgPartner{min-height:94px}
+.mgOverview .mgCustomerList{background:#c9dbe9;border-color:#b1c7d8;padding:10px;gap:8px}
+.mgCustomerList>h2{color:#1b405c;font-size:16px}
+.mgCustomerList .mgCustomer{background:linear-gradient(135deg,#255c83,#234763);border:0;border-radius:10px;color:#fff;display:flex;flex-direction:column;gap:6px;padding:9px 10px;text-align:left}
+.mgCustomer .mgCustomerHead{display:flex;gap:4px;justify-content:space-between;align-items:center}
+.mgCustomer .mgCustomerHead strong{font-size:14px;line-height:1.15}
+.mgCustomer .mgCustomerHead small{font-size:10px;background:#f7e8c2;color:#6f501b;border-radius:5px;padding:4px;flex:none}
+.mgCustomer .mgMetrics{margin:0}.mgCustomer .mgMetric strong{font-size:clamp(13px,4.3vw,17px)}
+.mgCapitalForm{background:#c8dbea;border-color:#aac3d5!important;border-top:0!important;padding:11px!important;gap:9px!important}
+.mgCapitalForm h2{font-size:17px;color:#173b57}
+.mgCapitalForm .mgChoiceList{display:flex;flex-direction:column;gap:5px}
+.mgChoice{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;color:white;border:1px solid transparent;text-align:left;border-radius:8px;line-height:1.15}
+.mgChoice.p0{background:#9c7427}.mgChoice.p1{background:#227655}.mgChoice.p2{background:#a44952}
+.mgChoice>span{flex:1;font-size:12px}.mgChoice>b{font-size:16px}
+.mgChoice .mgCheck{flex:none;border:1px solid #ffffff80;border-radius:50%;width:19px;height:19px;display:grid;place-items:center;color:transparent;font-size:12px}
+.mgChoice[aria-pressed=true]{outline:2px solid #214863;outline-offset:1px}
+.mgChoice[aria-pressed=true] .mgCheck{background:white;color:#214863;border-color:white}
+.mgCapitalForm .mgTypes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mgCapitalForm .mgTypes button{min-height:44px}.mgTypes .cash{background:#21805e}.mgTypes .paper{background:#296da1}
+.mgCapitalForm input,.mgCapitalForm select{background:#eaf2f8;border-color:#afc5d7;min-height:38px;padding:7px 9px}
+.mgCapitalForm .mgAmount input{background:#f7e9bd;color:#654311;font-size:26px;font-weight:800;min-height:49px;border-color:#c5a55c}
+.mgCapitalForm .mgCapSave{background:#183f60;color:#fff;min-height:48px}
+.mgCapitalForm .row{gap:7px}
+.mgCapitalForm label{font-size:12px}
+body[data-screen=book] .mgBookSummary{padding:10px;border-radius:10px;background:#294c68;color:white;display:flex;flex-direction:column;gap:7px}
+.mgBookSummary .mgBookTotal{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#e8cc91}
+.mgBookSummary .mgBookTotal strong{font-size:24px;color:white}
+.mgBookSummary .mgMetrics{margin:0}.mgBookSummary .mgMetric{padding:7px 4px}
+body[data-screen=book] .mgCapitalCariHeader{display:flex;align-items:center;gap:6px;background:#102942;border-bottom:2px solid #c3a369;color:white;border-radius:9px;padding:8px 9px}
+.mgCapitalCariHeader>div{flex:1;text-align:center;min-width:0}.mgCapitalCariHeader h2{font-size:clamp(14px,4.1vw,17px)}.mgCapitalCariHeader small{color:#e5c588;font-size:10px}
+.mgCapitalCariHeader button{min-height:35px;padding:6px 8px;font-size:12px;background:#294b69!important;color:#fff!important;border-color:#58748d}
+body[data-screen=book]:has(.mgCapitalCariHeader) .screenBrand{display:none}
+body[data-screen=book]:has(.mgCapitalCariHeader) .receiptAction{min-height:36px}
+body[data-screen=book]:has(.mgCapitalCariHeader) .screenLedger .entry{background:#e8f5ee;border-color:#acd3bc;border-left-color:#2d8b5e}
+body[data-screen=book]:has(.mgCapitalCariHeader) .screenLedger .entry .number{color:#14653c}
+body[data-screen=book]:has(.mgCapitalCariHeader) .screenLedger .entry.returned{background:#fce5e6;border-color:#e3adaf;border-left-color:#a8323a}
+body[data-screen=book]:has(.mgCapitalCariHeader) .screenLedger .entry.returned .number{color:#9b2430}
+body[data-screen=book]:has(.mgCapitalCariHeader) .screenLedger .entry .mgRunning{font-size:12px;color:#37536a;font-weight:600}
+body[data-screen=book]:has(.mgCapitalCariHeader) .mgBottomPdf{display:none}
+body[data-screen=capital],body[data-screen=sales],body[data-screen=form]{background:#deebf3}
+body[data-screen=sales] .mgOverview .mgBalanceSplit>div:nth-child(2){background:#9b4650}
+body[data-screen=form] #app>form:not(.mgCapitalForm){background:#c9dbea}
+body[data-screen=form] #app>form:not(.mgCapitalForm) input,body[data-screen=form] #app>form:not(.mgCapitalForm) select{background:#edf4fa}
+@media(max-width:360px){.mgHeader{padding:7px 6px;gap:5px}.mgHeader .mgLogo{width:32px;height:32px}.mgHeader .mgBrand strong{font-size:13px}.mgPartnerHead .mgShare b{font-size:19px}.mgMetric strong{font-size:14px}.mgMetric small{font-size:8.5px}.mgActions button{padding:6px 4px;font-size:12px}.mgMetrics{gap:3px;margin:0 5px}}
+@media(max-height:740px){.mgHome{gap:6px}.mgHome .mgPartner{min-height:80px;gap:4px;padding-bottom:4px}.mgHome .mgPartnerHead{padding:4px 7px}.mgHome .mgMetric{padding:5px 3px;gap:4px}.mgHome .mgActions button{min-height:44px}.mgHome .mgBalance{padding:8px 11px}}
+}
+@media print{body,body *{font-size:17pt!important}.mgHome{display:none}.reportTable{break-inside:auto}}
+
+</style><style>@media screen{.mgHome .mgPartner{justify-content:space-between}.mgHome .mgMetrics{flex:1}.mgHome .mgMetric{min-height:39px}.mgHome .mgPartnerHead{flex-shrink:0}@media(max-height:740px){.mgHome{gap:4px}.mgHome .mgHeader{padding:5px 8px;gap:6px}.mgHome .mgHeader .mgLogo{width:32px;height:32px}.mgHome .mgHeader button{min-height:32px;padding:5px 6px}.mgHome .mgSiteSelect{min-height:31px!important;padding:4px 7px!important}.mgHome .mgBalance{padding:7px 10px}.mgHome .mgBalanceValue{font-size:28px;margin:3px 0 6px}.mgHome .mgBalanceSplit>div{padding:4px 7px}.mgHome .mgPartner{min-height:74px}.mgHome .mgShare b{font-size:20px}.mgHome .mgSiteBtn{min-height:31px}.mgHome .mgActions button{min-height:42px}.mgHome .mgPartners{gap:5px}}}</style></head>
 <body>
 <main id="app"></main>
 <nav aria-label="Ana menü" id="menu"></nav>
@@ -396,10 +492,17 @@ function printBookAll(){const b=page==='book'?book:{group:page,partner:null,due:
 function printButton(label='PDF Paylaş'){return `<button class="navy wide pdf" onclick="${'printBookAll()'}">${icon('share')}${label}</button>`}
 function banner(){return '<header class="hero homeBrand"><h1>MELİH GROUP FİNANS</h1><div>ORTAKLIK VE FİNANS YÖNETİMİ</div></header>'}
 function mini(group){const capital=group==='capital';return '<div class="miniGrid">'+P.map((n,i)=>{const a=sum(capital?'capital':'received',i),share=sum(capital?'capital':'collection')*W[i],diff=capital?a-share:share-a;return '<button class="mini" onclick="openBook(\''+group+'\','+i+')" style="--brand:'+C[i]+'"><span class="miniName">'+n+'<br>%'+W[i]*100+'</span><small>'+(capital?'Aktarılan sermaye':'Hak ediş')+'</small><b>'+money(capital?a:share)+'</b>'+(!capital?'<small>Aldığı</small><b>'+money(a)+'</b>':'')+'<small>'+(capital?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(capital&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div>'}
+const mgFmt=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:2});
+const mgSign=n=>(n>0?'+':n<0?'−':'')+mgFmt(Math.abs(n));
+const mgTone=n=>n>0?'pos':n<0?'neg':'zero';
+function mgMetrics(target,paid,delta,sales=false){const d=sales?(delta>0?'neg':delta<0?'pos':'zero'):mgTone(delta);return '<div class="mgMetrics"><div class="mgMetric target"><small>'+(sales?'HAK EDİŞ':'HİSSE TUTARI')+'</small><strong>'+mgFmt(target)+'</strong></div><div class="mgMetric paid"><small>'+(sales?'ALDIĞI':'YATIRILAN')+'</small><strong>'+mgFmt(paid)+'</strong></div><div class="mgMetric '+d+'"><small>'+(sales?'KALAN ALACAK':'FARK')+'</small><strong>'+ (sales?mgFmt(delta):mgSign(delta))+'</strong></div></div>'}
+function mgPartnerCards(group){const sales=group==='sales',total=sum(sales?'collection':'capital');return '<div class="mgPartners">'+P.map((n,i)=>{const target=total*W[i],paid=sum(sales?'received':'capital',i),delta=sales?target-paid:paid-target;return '<button type="button" class="mgPartner p'+i+'" onclick="openBook(\''+group+'\','+i+')" aria-label="'+esc(n)+' cari ekstre"><div class="mgPartnerHead"><strong>'+esc(n)+'</strong><span class="mgShare"><small>HİSSE<br>ORANI</small><b>%'+W[i]*100+'</b></span></div>'+mgMetrics(target,paid,delta,sales)+'</button>'}).join('')+'</div>'}
+function mgHeader(title,back='',homeHeader=false){return '<header class="mgHeader">'+(back?'<button type="button" onclick="go(\''+back+'\')">←</button>':'<img class="mgLogo" alt="" src="icon-192.png?v=56">')+'<div class="mgBrand"><strong>'+title+'</strong><small>'+(homeHeader?'FİNANS':'MELİH GROUP FİNANS')+'</small></div><button type="button" onclick="'+(homeHeader?'generalReport()':'printBookAll()')+'">PDF</button>'+(homeHeader?'<button type="button" aria-label="Ayarlar" onclick="go(\'settings\')">⚙</button>':'')+'</header>'}
+function mgBalance(group){const sales=group==='sales',total=sum(sales?'sale':'capital'),collected=sales?sum('collection'):rows('capital').filter(r=>valid(r)&&r.kind!=='Evrak').reduce((a,r)=>a+r.amount,0),other=sales?total-collected:total-collected;return '<div class="mgBalance"><div class="mgBalanceTitle">'+(sales?'Toplam Satış':'Toplam Sermaye')+'</div><div class="mgBalanceValue">'+mgFmt(total)+' <small>TL</small></div><div class="mgBalanceSplit"><div><small>'+(sales?'Tahsilat':'Nakit')+' · TL</small><strong>'+mgFmt(collected)+'</strong></div><div><small>'+(sales?'Kalan alacak':'Evrak')+' · TL</small><strong>'+mgFmt(other)+'</strong></div></div></div>'}
 function home(){
- const panel=(group)=>{const cap=group==='capital';const total=sum(cap?'capital':'sale');return '<div class="homePanel '+(cap?'homeCap':'homeSale')+'"><button class="homeAction" onclick="go(\''+group+'\')">'+(cap?'SERMAYE İŞLEMLERİ':'SATIŞ İŞLEMLERİ')+' ›</button><div class="homePartnerGrid">'+P.map((n,i)=>{const a=sum(cap?'capital':'received',i),share=sum(cap?'capital':'collection')*W[i],diff=cap?a-share:share-a;return '<button class="homePartner" onclick="openBook(\''+group+'\','+i+')"><strong style="background:'+C[i]+'">'+['MELİH','ÇETİNKAYA','KAPLAN'][i]+' %'+W[i]*100+'</strong><small>'+(cap?'Verilen sermaye':'Aldığı ödeme')+'</small><b>'+money(a)+'</b><small>'+(cap?'Sermaye farkı':'Kalan alacağı')+'</small><b class="'+(diff<0?'negative':'positive')+'">'+(cap&&diff>0?'+':'')+money(diff)+'</b></button>'}).join('')+'</div><div class="homeTotal"><strong>'+(cap?'TOPLAM SERMAYE':'TOPLAM SATIŞ')+'</strong><b>'+money(total)+'</b></div>'+(cap?'':'<div class="homeSummary"><small>Tahsilat</small><b>'+money(sum('collection'))+'</b><small>Kalan tahsilat</small><b>'+money(sum('sale')-sum('collection'))+'</b></div>')+'</div>'};
- return '<header class="hero compact"><h1>MELİH GROUP FİNANS</h1><button class="quiet" onclick="go(\'settings\')">⚙</button></header><select aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><div class="homeColumns">'+panel('capital')+panel('sales')+'</div><button class="quiet wide homePdf" onclick="generalReport()">GENEL RAPOR · PDF</button><div class="version" id="syncState" role="status">MELİH GROUP FİNANS V1.0 · R54</div>';
+ return '<div class="mgHome">'+mgHeader('MELİH GROUP','',true)+'<select class="mgSiteSelect" aria-label="Şantiye" onchange="selectSite(Number(this.value))">'+db.sites.map(x=>'<option value="'+x.id+'" '+(x.id===db.active?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>'+mgBalance('capital')+'<h2 class="mgSectionTitle">Ortakların Sermayesi <small>Tutarlar TL</small></h2>'+mgPartnerCards('capital')+'<h2 class="mgSectionTitle">İşlemler</h2><div class="mgActions"><button class="mgActionCapital" onclick="go(\'capital\')">Sermaye<br>Yönetimi ›</button><button class="mgActionSales" onclick="go(\'sales\')">Gayrimenkul<br>Satışları ›</button></div><button class="mgSiteBtn" onclick="go(\'sites\')">Şantiye Yönetimi ›</button><div class="version" id="syncState" role="status">MELİH GROUP FİNANS · R56</div></div>'
 }
+function mgFitNumbers(){document.querySelectorAll('.mgMetric strong').forEach(el=>{el.style.fontSize='';el.style.letterSpacing='';let size=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&size>10){size-=.5;el.style.fontSize=size+'px'}})}
 let generalPDF=null;
 function downloadPDF(file){const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000)}
 async function deliverPDF(file){if(!file||!file.size){alert('PDF hazır değil. Tekrar oluşturun.');return}try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file]});return}}catch(e){if(e.name==='AbortError')return}const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:10000;background:#14233799;display:grid;place-items:center;padding:24px';const panel=document.createElement('section');panel.style.cssText='background:white;color:#142337;padding:20px;border-radius:12px;display:grid;gap:12px';const d=document.createElement('button');d.textContent='PDF dosyasını indir';d.onclick=()=>downloadPDF(file);const o=document.createElement('button');o.textContent='PDF aç';o.onclick=()=>{const u=URL.createObjectURL(file);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),120000)};const c=document.createElement('button');c.textContent='Kapat';c.onclick=()=>box.remove();panel.append('Doğrudan paylaşım kullanılamıyor. PDF dosyasını açıp veya indirip paylaşabilirsiniz.',d,o,c);box.append(panel);document.body.append(box)}
@@ -431,63 +534,86 @@ function openUnit(id){openBook('sales');book.unit=id;repaint()}
 function editUnitSale(){const r=rows('sale').find(x=>x.id===book?.unit);if(r)beginForm('sale',r.id)}
 function deleteUnitSale(){const r=rows('sale').find(x=>x.id===book?.unit);if(!r)return;if(db.records.some(x=>x.saleId===r.id))return alert('Bu satışa bağlı tahsilat kayıtları var. Kayıt güvenliği için satış silinemez.');if(r.delivery)return alert('Teslim kaydı bulunan satış silinemez.');if(!confirm(r.customer+' · '+money(r.amount)+' satış kaydı silinsin mi?'))return;const old=db.records;db.records=old.filter(x=>x.id!==r.id);if(!save()){db.records=old;return}go('sales')}
 function unitView(){const s=rows('sale').find(x=>x.id===book.unit);if(!s){go('sales');return ''}const t=unitTotals(s),cash=t.rr.filter(r=>r.kind!=='Evrak'&&valid(r)).reduce((a,r)=>a+r.amount,0);return '<button onclick="go(\'sales\')">← Müşteri carileri</button><header class="hero"><h2>'+esc(s.customer)+'</h2><p>'+esc(site().name)+' · '+esc(s.unit)+'</p></header><section class="tile" style="text-align:center;color:'+(t.left===0?'#16796A':'#B52E32')+'"><b>'+(t.left===0?'BORCU YOKTUR':'TOPLAM KALAN BORÇ')+'</b><h1>'+money(t.left)+'</h1></section><section class="stack">'+[['Satış bedeli',s.amount,'#194D91'],['Nakit tahsilat',cash,'#16796A'],['Tahsil edilen çek / senet',t.paid-cash,'#16796A'],['Toplam tahsilat',t.paid,'#16796A'],['Vadeli çek / senet',t.pending,'#B57916'],['Evraka bağlanmamış borç',t.left-t.pending,'#B52E32']].map(([k,v,c])=>'<div class="split"><span>'+k+'</span><b style="color:'+(v===0?'#64748B':c)+'">'+money(v)+'</b></div>').join('')+'</section><div class="row"><button class="edit" onclick="editUnitSale()">SATIŞI DÜZELT</button><button class="danger" onclick="deleteUnitSale()">SATIŞI SİL</button></div><button class="gain wide" onclick="beginForm(\'collection\')">＋ TAHSİLAT EKLE</button><div class="row"><button onclick="switchTab(false)">Hesap hareketleri</button><button onclick="switchTab(true)">Vadeli evraklar</button></div><div id="ledger">'+ledger()+'</div><button class="navy wide" onclick="preparePDF('+Number(s.id)+')">MÜŞTERİ CARİSİ PDF PAYLAŞ</button><button class="wide" style="background:#7948A5;color:white" onclick="openDelivery()">DAİRE TESLİM İŞLEMLERİ · '+deliveryStatus(s)+'</button>'}
+// A4 canvas scaling: every drawn text uses exactly 17 pt at the finished PDF size.
+const MG_PDF_FONT=17*1240/595.28;
+function mgPdfPainter(title,heading='MELİH GROUP FİNANS'){
+ const pages=[];let c,g,y=0;const left=70,right=1170,width=1100,limit=1668,lh=45;
+ function font(bold=false){g.font=(bold?'bold ':'')+MG_PDF_FONT.toFixed(6)+'px Arial'}
+ function wrap(value,max,bold=false){
+  font(bold);let out=[],line='';const segments=String(value??'—').split(/\n/);
+  for(const segment of segments){const words=segment.split(/\s+/).filter(Boolean);if(!words.length){if(line){out.push(line);line=''}else out.push('');continue}
+   for(const word of words){let w=word;if(g.measureText(w).width>max){if(line){out.push(line);line=''}let part='';for(const ch of w){if(part&&g.measureText(part+ch).width>max){out.push(part);part=ch}else part+=ch}line=part;continue}const candidate=line?line+' '+w:w;if(line&&g.measureText(candidate).width>max){out.push(line);line=w}else line=candidate}
+   if(line){out.push(line);line=''}
+  }
+  return out.length?out:['—']
+ }
+ function draw(value,x,baseline,bold=false,color='#142337',align='left'){font(bold);g.fillStyle=color;g.textAlign=align;g.fillText(String(value),x,baseline)}
+ function rect(x,yy,w,h,color){g.fillStyle=color;g.fillRect(x,yy,w,h)}
+ function page(){
+  c=document.createElement('canvas');c.width=1240;c.height=1754;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1240,1754);pages.push(c);y=55;
+  if(pages.length===1){const a=wrap(heading,width-26,true),h=a.length*lh+22;rect(left,y,width,h,'#142337');g.strokeStyle='#C5A15B';g.lineWidth=3;g.strokeRect(left+7,y+7,width-14,h-14);a.forEach((t,i)=>draw(t,620,y+40+i*lh,true,'#EAC884','center'));y+=h+18;
+   for(const t of wrap(title,width,true)){draw(t,620,y+34,true,'#142337','center');y+=lh}
+   y+=4;for(const t of wrap('Şantiye: '+site().name,width)){draw(t,left,y+34);y+=lh}draw(fmt(today()),left,y+34);draw('Sayfa 1',right,y+34,false,'#52647a','right');y+=lh+7;line()
+  }else{draw('Sayfa '+pages.length,right,y+34,false,'#52647a','right');y+=lh+8}
+ }
+ function space(h){if(y+h>limit)page()}
+ function line(){space(18);g.strokeStyle='#cbd5df';g.lineWidth=2;g.beginPath();g.moveTo(left,y+5);g.lineTo(right,y+5);g.stroke();y+=18}
+ function tone(k){return /evraka bağlanmamış|bekleyen|vadeli|vade:|bekliyor/i.test(k)?['#FFF3DB','#95600D']:/kalan|borç|eksik|iade/i.test(k)?['#FBE6E6','#B52626']:/tahsil|aldığı|ödeme|teslim edildi|yatırılan/i.test(k)?['#E5F4EB','#14734E']:['#E8EFF9','#194779']}
+ function band(k,color='#142337'){const lines=wrap(k,width-30,true),h=lines.length*lh+15;space(h+50);rect(left,y,width,h,color);lines.forEach((t,i)=>draw(t,left+15,y+39+i*lh,true,'#fff'));y+=h+12}
+ function pair(k,v,category){
+  const [bg,fg]=tone(category||k),ls=wrap(k,570,true),rs=wrap(v,490,true),h=Math.max(ls.length,rs.length)*lh+19;
+  if(h>limit-130){detail(k+': '+v,true,fg);return}
+  space(h+3);rect(left,y,width,h,bg);rect(left,y,6,h,fg);ls.forEach((t,i)=>draw(t,left+15,y+40+i*lh,true));rs.forEach((t,i)=>draw(t,right-15,y+40+i*lh,true,/^0 TL$/.test(String(v))?'#64748B':fg,'right'));y+=h+7
+ }
+ function detail(v,bold=false,color='#142337'){for(const t of wrap(v,width,bold)){space(lh+2);draw(t,left,y+35,bold,color);y+=lh}y+=5}
+ function table(headers,values,widths,colors){
+  function row(cells,header=false){const lines=cells.map((v,i)=>wrap(v,widths[i]-18,true));const h=Math.max(...lines.map(l=>l.length))*lh+14;if(h>limit-130){detail(cells.join(' · '),true);return}if(y+h>limit){page();if(!header)row(headers,true)}let x=left;
+   cells.forEach((v,i)=>{const color=header?'#142337':colors[i]||'#142337',bg=header?'#cbdceb':color==='#B52E32'?'#FBE6E6':color==='#16796A'?'#E5F4EB':'#E8EFF9';rect(x,y,widths[i]-2,h,bg);lines[i].forEach((t,j)=>draw(t,i&& !header?x+widths[i]-9:x+9,y+37+j*lh,true,color,i&&!header?'right':'left'));x+=widths[i]});y+=h+4
+  }
+  space(105);row(headers,true);for(const r of values)row(r)
+ }
+ function signatures(a,b,leftName='',rightName=''){const l=wrap(a,510,true),r=wrap(b,510,true),ln=wrap(leftName,510),rn=wrap(rightName,510);const h=(Math.max(l.length,r.length)+Math.max(ln.length,rn.length))*lh+105;space(h);line();l.forEach((t,i)=>draw(t,340,y+37+i*lh,true,'#142337','center'));r.forEach((t,i)=>draw(t,900,y+37+i*lh,true,'#142337','center'));y+=Math.max(l.length,r.length)*lh+10;ln.forEach((t,i)=>draw(t,340,y+36+i*lh,false,'#142337','center'));rn.forEach((t,i)=>draw(t,900,y+36+i*lh,false,'#142337','center'));y+=Math.max(ln.length,rn.length)*lh+85;line()}
+ page();return{pages,space,line,band,pair,detail,table,signatures,newPage:page}
+}
+function mgMovementTone(r){return r.status==='İade edildi'?'İade':r.type==='capital'?'Yatırılan':r.type==='collection'?(valid(r)?'Tahsilat':'Bekleyen'):r.type==='received'?'Çıkış / borç':'Satış'}
+function mgMakePDF(pages,filename){
+ let pdf='%PDF-1.4\n',offsets=[0];function obj(n,v){offsets[n]=pdf.length;pdf+=n+' 0 obj\n'+v+'\nendobj\n'}
+ obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] /Count '+pages.length+' >>');
+ pages.forEach((c,i)=>{const n=3+i*3,jpg=atob(c.toDataURL('image/jpeg',.94).split(',')[1]),cmd='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>');obj(n+1,'<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'+jpg+'\nendstream');obj(n+2,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'\nendstream')});
+ const x=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';return new File([Uint8Array.from(pdf,ch=>ch.charCodeAt(0))],filename,{type:'application/pdf'})
+}
+
 async function shareUnits(id,mode,account){
 try{
 const all=rows('sale'),sale=id===undefined?null:all.find(s=>s.id===id);if(id!==undefined&&!sale)return;
-const pages=[];let c,g,y;const brand='#16796A',title=mode==='delivery'?'DAİRE TESLİM TUTANAĞI':mode==='account'?(account.group==='capital'?'SERMAYE':'GAYRİMENKUL')+' · '+(account.due?'VADELİ EVRAKLAR':'HESAP HAREKETLERİ'):mode==='general'?'GENEL HESAP RAPORU':sale?'MÜŞTERİ CARİ HESABI':'TOPLU GAYRİMENKUL SATIŞ RAPORU';
-function txt(v,x,y,size=30,bold=false,align='left',max=1080){g.font=(bold?'bold ':'')+size+'px Arial';g.fillStyle='#142337';g.textAlign=align;g.fillText(String(v),x,y,max)}
-function line(){g.strokeStyle='#cbd5df';g.beginPath();g.moveTo(70,y);g.lineTo(1170,y);g.stroke();y+=24}
-function newPage(){c=document.createElement('canvas');c.width=1240;c.height=1754;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1240,1754);pages.push(c);if(pages.length===1){g.fillStyle='#142337';g.fillRect(150,35,940,100);g.strokeStyle='#C5A15B';g.lineWidth=3;g.strokeRect(160,45,920,80);g.font='bold 48px Arial';g.fillStyle='#EAC884';g.textAlign='center';g.fillText('MELİH GROUP FİNANS',620,101,880);g.lineWidth=1;txt(title,620,175,38,true,'center')}else{txt(title+' · DEVAM',620,145,38,true,'center')}txt('Şantiye: '+site().name,70,220);txt(fmt(today())+' · Sayfa '+pages.length,1170,220,28,false,'right',500);y=255;line()}
-function space(h){if(y+h>1660)newPage()}
-function tone(k){return /evraka bağlanmamış|bekleyen|vadeli|vade:|bekliyor/i.test(k)?['#FFF3DB','#95600D']:/kalan|borç|eksik|iade/i.test(k)?['#FBE6E6','#B52626']:/tahsil|aldığı|ödeme|teslim edildi/i.test(k)?['#E5F4EB','#14734E']:['#E8EFF9','#194779']}
-function shade(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
-function sectionBand(k){space(65);shade(70,y-33,1100,49,'#142337');g.font='bold 30px Arial';g.fillStyle='#fff';g.textAlign='left';g.fillText(k,85,y+1,1070);y+=65}
-function pair(k,v,category){space(55);const [bg,fg]=tone(category||k);shade(70,y-34,1100,49,bg);shade(70,y-34,6,49,fg);txt(k,85,y,31,true,'left',565);g.font='bold 31px Arial';g.textAlign='right';g.fillStyle=fg;if(/^0 TL$/.test(v))g.fillStyle='#64748B';g.fillText(String(v),1155,y,500);y+=55}
-function detail(v){const words=String(v).split(/\s+/);let l='';g.font='28px Arial';for(const w of words){if(l&&g.measureText(l+' '+w).width>1080){space(42);txt(l,70,y,28);y+=42;l=w}else l+=(l?' ':'')+w}if(l){space(42);txt(l,70,y,28);y+=42}}
-newPage();
-if(mode==='delivery'){const d=sale?.delivery;if(!d){alert('Önce teslim tutanağını kaydedin.');return}for(const [k,v] of [['Tutanak no',d.no],['Bağımsız bölüm',sale.unit],['Alıcı',sale.customer],['Teslim eden',d.company],['Teslim alan',d.recipient],['Teslim tarihi',fmt(d.date)],['Teslim şekli',d.condition],['Anahtar adedi',d.keys]]){shade(70,y-29,1100,35,'#E8EFF9');txt(k,80,y,27,true);txt(v,1160,y,27,false,'right',650);y+=39}line();sectionBand('TESLİM KONTROL LİSTESİ');deliveryChecks.forEach((k,i)=>{shade(70,y-25,1100,30,d['check'+i]==='Uygun'?'#E5F4EB':d['check'+i]==='Eksik'?'#FBE6E6':'#FFF3DB');txt(k,80,y,25);txt(d['check'+i]||'Kontrol edilmedi',1170,y,25,false,'right');y+=32});line();txt('Sayaçlar: Elektrik '+(d.electric||'—')+' / Su '+(d.water||'—')+' / Gaz '+(d.gas||'—'),70,y,25);y+=40;txt('Eksikler ve notlar',70,y,27,true);y+=35;detail(d.notes||'—');txt('Tamamlanma tarihi: '+(d.completion?fmt(d.completion):'—'),70,y,25);y+=42;detail('Bağımsız bölüm, yukarıda kayıt altına alınan mevcut durumuyla teslim edilmiştir. Alıcının yasal ayıp ve garanti hakları saklıdır.');space(180);y+=25;txt('TESLİM EDEN / Kaşe ve imza',300,y,26,true,'center');txt('TESLİM ALAN / İmza',930,y,26,true,'center');
+const title=mode==='delivery'?'DAİRE TESLİM TUTANAĞI':mode==='account'?(account.group==='capital'?'SERMAYE':'GAYRİMENKUL')+' · '+(account.due?'VADELİ EVRAKLAR':'HESAP HAREKETLERİ'):mode==='general'?'GENEL HESAP RAPORU':sale?'MÜŞTERİ CARİ HESABI':'TOPLU GAYRİMENKUL SATIŞ RAPORU';
+const doc=mgPdfPainter(title),{pages,space,line,band:sectionBand,pair,detail}=doc;
+if(mode==='delivery'){const d=sale?.delivery;if(!d){alert('Önce teslim tutanağını kaydedin.');return}
+for(const [k,v] of [['Tutanak no',d.no],['Bağımsız bölüm',sale.unit],['Alıcı',sale.customer],['Teslim eden',d.company],['Teslim alan',d.recipient],['Teslim tarihi',fmt(d.date)],['Teslim şekli',d.condition],['Anahtar adedi',d.keys]])pair(k,v||'—');
+sectionBand('TESLİM KONTROL LİSTESİ');deliveryChecks.forEach((k,i)=>pair(k,d['check'+i]||'Kontrol edilmedi',d['check'+i]==='Eksik'?'Eksik':d['check'+i]==='Uygun'?'Teslim edildi':'Bekleyen'));
+pair('Elektrik endeksi',d.electric||'—');pair('Su endeksi',d.water||'—');pair('Doğalgaz endeksi',d.gas||'—');sectionBand('EKSİKLER VE NOTLAR');detail(d.notes||'—');pair('Tamamlanma tarihi',d.completion?fmt(d.completion):'—');detail('Bağımsız bölüm, yukarıda kayıt altına alınan mevcut durumuyla teslim edilmiştir. Alıcının yasal ayıp ve garanti hakları saklıdır.');doc.signatures('TESLİM EDEN / Kaşe ve imza','TESLİM ALAN / İmza',d.company,d.recipient);
 }else if(mode==='account'){
-const {group,partner,due}=account;const list=db.records.filter(r=>eligible(group,r,partner)&&(!due||r.kind==='Evrak'));const ids=partner===null?(group==='capital'?[0,1,2]:[-1,0,1,2]):[partner];for(const i of ids){space(180);g.fillStyle=C[i]||'#16796A';g.fillRect(70,y-32,1100,55);g.font='bold 32px Arial';g.fillStyle='#fff';g.textAlign='left';g.fillText(P[i]||'SATIŞ VE TAHSİLAT',85,y+5,1070);y+=80;const rr=list.filter(r=>i===-1?['sale','collection'].includes(r.type):r.partner===i&&(group==='capital'||r.type==='received'));if(group==='sales'&&i>=0&&!due){pair('Hak ediş',money(sum('collection')*W[i]));pair('Aldığı',money(sum('received',i)));pair('Kalan alacağı',money(sum('collection')*W[i]-sum('received',i)))}for(const r of rr){space(150);pair(fmt(r.date)+' · '+names[r.type]+(r.type==='sale'?'':' / '+(r.kind==='Evrak'?(r.instrument||'Evrak'):r.kind)),money(r.amount));if(summaryText(r))detail(summaryText(r));if(r.kind==='Evrak')detail('Vade: '+fmt(r.due)+' · '+(r.status==='İade edildi'?'İade edildi':r.paid?'Tahsil edildi':'Bekliyor')+' · '+(r.issuer||''));line()}if(!rr.length)detail('Kayıt yok');for(const t of kinds[group])if(rr.some(r=>r.type===t))pair(names[t]+' toplamı',money(rr.filter(r=>r.type===t&&(due?!r.paid&&r.status!=='İade edildi':valid(r))).reduce((a,r)=>a+r.amount,0)));line()}if(partner===null)for(const t of kinds[group])pair('GENEL '+names[t],money(list.filter(r=>r.type===t&&(due?!r.paid&&r.status!=='İade edildi':valid(r))).reduce((a,r)=>a+r.amount,0)));
+const {group,partner,due}=account;const list=db.records.filter(r=>eligible(group,r,partner)&&(!due||r.kind==='Evrak'));const ids=partner===null?(group==='capital'?[0,1,2]:[-1,0,1,2]):[partner];for(const i of ids){sectionBand(P[i]||'SATIŞ VE TAHSİLAT',C[i]||'#16796A');if(group==='capital'&&i>=0&&!due){const cap=sum('capital'),share=cap*W[i],paid=sum('capital',i);pair('Hisse oranı','%'+W[i]*100);pair('Hisse tutarı',money(share));pair('Yatırılan sermaye',money(paid));pair('Sermaye farkı',mgSign(paid-share)+' TL',paid<share?'Eksik':'Yatırılan');}const rr=list.filter(r=>i===-1?['sale','collection'].includes(r.type):r.partner===i&&(group==='capital'||r.type==='received'));if(group==='sales'&&i>=0&&!due){pair('Hak ediş',money(sum('collection')*W[i]));pair('Aldığı',money(sum('received',i)));pair('Kalan alacağı',money(sum('collection')*W[i]-sum('received',i)))}for(const r of rr){space(150);pair(fmt(r.date)+' · '+names[r.type]+(r.type==='sale'?'':' / '+(r.kind==='Evrak'?(r.instrument||'Evrak'):r.kind)),money(r.amount),mgMovementTone(r));if(summaryText(r))detail(summaryText(r));if(r.kind==='Evrak')detail('Vade: '+fmt(r.due)+' · '+(r.status==='İade edildi'?'İade edildi':r.paid?'Tahsil edildi':'Bekliyor')+' · '+(r.issuer||''));line()}if(!rr.length)detail('Kayıt yok');for(const t of kinds[group])if(rr.some(r=>r.type===t))pair(names[t]+' toplamı',money(rr.filter(r=>r.type===t&&(due?!r.paid&&r.status!=='İade edildi':valid(r))).reduce((a,r)=>a+r.amount,0)));line()}if(partner===null)for(const t of kinds[group])pair('GENEL '+names[t],money(list.filter(r=>r.type===t&&(due?!r.paid&&r.status!=='İade edildi':valid(r))).reduce((a,r)=>a+r.amount,0)));
 }else if(mode==='general'){
-function band(label,color){space(85);g.fillStyle=color;g.fillRect(70,y-32,1100,55);g.font='bold 32px Arial';g.fillStyle='#fff';g.textAlign='left';g.fillText(label,85,y+5,1070);y+=80}
-function table(headers,values,widths,colors){space(65);let x=70;for(let i=0;i<headers.length;i++){shade(x,y-28,widths[i]-2,36,'#E8EFF9');txt(headers[i],x+8,y,25,true,'left',widths[i]-16);x+=widths[i]}y+=32;line();for(const row of values){space(65);x=70;for(let i=0;i<row.length;i++){shade(x,y-27,widths[i]-2,33,colors[i]==='#B52E32'?'#FBE6E6':colors[i]==='#16796A'?'#E5F4EB':'#E8EFF9');g.font='bold 27px Arial';g.fillStyle=colors[i]||'#142337';g.textAlign=i?'right':'left';g.fillText(String(row[i]),i?x+widths[i]-8:x+8,y,widths[i]-16);x+=widths[i]}y+=34;line()}}
-band('1. SERMAYE DURUMU','#194D91');table(['Ortak','Yatırılan sermaye'],P.map((p,i)=>[p,money(sum('capital',i))]),[650,450],['#142337','#16796A']);pair('Toplam sermaye',money(sum('capital')));
+const band=doc.band,table=doc.table;
+band('1. SERMAYE DURUMU','#194D91');pair('Toplam sermaye',money(sum('capital')));for(let i=0;i<3;i++){band(P[i]+'  %'+W[i]*100,C[i]);const share=sum('capital')*W[i],paid=sum('capital',i);pair('Hisse tutarı',money(share));pair('Yatırılan sermaye',money(paid));pair('Sermaye farkı',mgSign(paid-share)+' TL',paid<share?'Eksik':'Yatırılan');}
 band('2. ORTAKLARIN HAK EDİŞLERİ','#142337');for(let i=0;i<3;i++){space(170);band(P[i]+'  %'+W[i]*100,C[i]);table(['Hak ediş','Aldığı','Kalan alacağı'],[[money(sum('collection')*W[i]),money(sum('received',i)),money(sum('collection')*W[i]-sum('received',i))]],[366,367,367],['#194D91','#16796A','#B52E32'])}
-newPage();
 band('3. GAYRİMENKUL SATIŞLARI','#16796A');table(['Daire / Alıcı','Satış','Tahsilat','Kalan'],all.map(s=>{const t=unitTotals(s);return [s.unit+' / '+s.customer,money(s.amount),money(t.paid),money(t.left)]}).concat([['TOPLAM',money(sum('sale')),money(sum('collection')),money(sum('sale')-sum('collection'))]]),[350,250,250,250],['#142337','#194D91','#16796A','#B52E32']);
 band('4. GENEL FİNANS DURUMU','#194D91');for(const [k,v] of [['Toplam sermaye',sum('capital')],['Toplam satış',sum('sale')],['Toplam tahsilat',sum('collection')],['Müşterilerden kalan alacak',sum('sale')-sum('collection')],['Ortaklara yapılan ödeme',sum('received')],['Ortakların kalan hak edişi',sum('collection')-sum('received')]])pair(k,money(v));
-if(db.records.some(r=>r.site===db.active)){space(325);band('AYRINTILI HESAP HAREKETLERİ','#194D91');for(const group of ['capital','sales']){for(const i of (group==='capital'?[0,1,2]:[-1,0,1,2])){const rr=db.records.filter(r=>eligible(group,r)&& (i===-1?['sale','collection'].includes(r.type):r.partner===i&&(group==='capital'||r.type==='received')));if(!rr.length)continue;space(245);band((group==='capital'?'Sermaye · ':'')+(i<0?'SATIŞ VE TAHSİLAT':P[i]),C[i]||'#16796A');for(const r of rr){space(160);pair(fmt(r.date)+' · '+names[r.type]+(r.type==='sale'?'':r.kind==='Evrak'?' / '+(r.instrument||'Evrak'):' / Nakit'),money(r.amount));if(summaryText(r))detail(summaryText(r));if(r.kind==='Evrak')detail('Vade: '+fmt(r.due)+' · '+(r.status==='İade edildi'?'İade edildi':valid(r)&&r.type==='collection'||r.paid?'Tahsil edildi':'Bekliyor'));line()}}}}
+if(db.records.some(r=>r.site===db.active)){space(325);band('AYRINTILI HESAP HAREKETLERİ','#194D91');for(const group of ['capital','sales']){for(const i of (group==='capital'?[0,1,2]:[-1,0,1,2])){const rr=db.records.filter(r=>eligible(group,r)&& (i===-1?['sale','collection'].includes(r.type):r.partner===i&&(group==='capital'||r.type==='received')));if(!rr.length)continue;space(245);band((group==='capital'?'Sermaye · ':'')+(i<0?'SATIŞ VE TAHSİLAT':P[i]),C[i]||'#16796A');for(const r of rr){space(160);pair(fmt(r.date)+' · '+names[r.type]+(r.type==='sale'?'':r.kind==='Evrak'?' / '+(r.instrument||'Evrak'):' / Nakit'),money(r.amount),mgMovementTone(r));if(summaryText(r))detail(summaryText(r));if(r.kind==='Evrak')detail('Vade: '+fmt(r.due)+' · '+(r.status==='İade edildi'?'İade edildi':valid(r)&&r.type==='collection'||r.paid?'Tahsil edildi':'Bekliyor'));line()}}}}
 }else if(sale){const t=unitTotals(sale);sectionBand('SATIŞ BİLGİLERİ');pair('Bağımsız bölüm',sale.unit);pair('Alıcı',sale.customer);pair('Satış bedeli',money(sale.amount));sectionBand('TAHSİLAT BİLGİLERİ');pair('Nakit tahsilat',money(t.rr.filter(r=>r.kind!=='Evrak'&&valid(r)).reduce((a,r)=>a+r.amount,0)));pair('Tahsil edilen çek / senet',money(t.rr.filter(r=>r.kind==='Evrak'&&valid(r)).reduce((a,r)=>a+r.amount,0)));pair('Toplam tahsilat',money(t.paid));sectionBand('BEKLEYEN ÖDEMELER');pair('Bekleyen evrak',money(t.pending));pair('Evraka bağlanmamış borç',money(t.left-t.pending));pair('Toplam kalan borç',money(t.left));line();sectionBand('HESAP HAREKETLERİ');for(const r of t.rr.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id)){space(180);pair(fmt(r.date)+' · '+(r.kind==='Evrak'?(r.instrument||'Evrak'):r.kind),money(r.amount),r.status==='İade edildi'?'İade':valid(r)?'Tahsilat':'Bekleyen');detail(r.status==='İade edildi'?'İade edildi':valid(r)?'Tahsil edildi':'Bekliyor');if(r.due)detail('Vade: '+fmt(r.due));if(r.desc)detail(r.desc);line()}}
 else{for(const s of all){const t=unitTotals(s);space(280);sectionBand(s.unit+' · '+s.customer);pair('Satış',money(s.amount));pair('Tahsilat',money(t.paid));pair('Bekleyen evrak',money(t.pending));pair('Kalan',money(t.left));line()}space(230);pair('GENEL SATIŞ',money(sum('sale')));pair('GENEL TAHSİLAT',money(sum('collection')));pair('GENEL BEKLEYEN EVRAK',money(all.reduce((a,s)=>a+unitTotals(s).pending,0)));pair('GENEL KALAN',money(sum('sale')-sum('collection')))}
-let pdf='%PDF-1.4\n',offsets=[0];function obj(n,v){offsets[n]=pdf.length;pdf+=n+' 0 obj\n'+v+'\nendobj\n'}obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] /Count '+pages.length+' >>');pages.forEach((c,i)=>{const n=3+i*3,jpg=atob(c.toDataURL('image/jpeg',.94).split(',')[1]),cmd='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>');obj(n+1,'<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'+jpg+'\nendstream');obj(n+2,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'\nendstream')});const x=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';const file=new File([Uint8Array.from(pdf,ch=>ch.charCodeAt(0))],mode==='delivery'?'Daire-Teslim-Tutanagi.pdf':mode==='account'?'Hesap-Hareketleri.pdf':mode==='general'?'Genel-Hesap-Raporu.pdf':sale?'Musteri-Cari-Hesabi.pdf':'Toplu-Satis-Raporu.pdf',{type:'application/pdf'});if(mode==='general'){generalPDF=file;const btn=document.getElementById('generalShare');if(btn){btn.disabled=false;btn.textContent='PDF Paylaş'}return}return file;
+const file=mgMakePDF(pages,mode==='delivery'?'Daire-Teslim-Tutanagi.pdf':mode==='account'?'Hesap-Hareketleri.pdf':mode==='general'?'Genel-Hesap-Raporu.pdf':sale?'Musteri-Cari-Hesabi.pdf':'Toplu-Satis-Raporu.pdf');if(mode==='general'){generalPDF=file;const btn=document.getElementById('generalShare');if(btn){btn.disabled=false;btn.textContent='PDF Paylaş'}return}return file;
 }catch(e){if(e.name!=='AbortError')alert('PDF paylaşımı başarısız: '+e.message)}
 }
 
+function mgCustomerList(){return '<section class="stack mgCustomerList customerList"><h2>Müşteri carileri ('+rows('sale').length+')</h2><div class="split"><span>Teslim edilen: '+rows('sale').filter(s=>s.delivery).length+'</span><span>Bekleyen: '+rows('sale').filter(s=>!s.delivery).length+'</span></div>'+rows('sale').map(s=>{const t=unitTotals(s),color=t.left===0?'zero':'neg';return '<button type="button" class="mgCustomer" onclick="openUnit('+Number(s.id)+')"><div class="mgCustomerHead"><strong>'+esc(s.unit)+' · '+esc(s.customer)+'</strong><small>'+esc(deliveryStatus(s))+'</small></div><div class="mgMetrics"><div class="mgMetric target"><small>SATIŞ</small><strong>'+mgFmt(s.amount)+'</strong></div><div class="mgMetric paid"><small>TAHSİLAT</small><strong>'+mgFmt(t.paid)+'</strong></div><div class="mgMetric '+color+'"><small>KALAN</small><strong>'+mgFmt(t.left)+'</strong></div></div></button>'}).join('')+'<button class="navy wide" onclick="preparePDF()">TOPLU SATIŞ PDF PAYLAŞ</button></section>'}
 function overview(group){
- const capital=group==='capital',total=sum(capital?'capital':'sale'),n=dueCount(group);
- const collected=capital?0:sum('collection');
- const primary=capital?'Toplam sermaye':'Gayrimenkul satışları';
- let h=`<button onclick="go('home')">← Ana ekran</button><header class="hero">
-   <div class="split topline"><h1>MELİH GROUP FİNANS</h1><span class="place">${esc(site().name)}</span></div>
-   <div class="split"><span>${primary}</span><b class="value">${money(total)}</b></div>
-   ${capital?'':`<div class="split stat"><span>Tahsilat</span><b>${money(collected)}</b></div>
-   <div class="split stat"><span>Kalan bakiye</span><b>${money(total-collected)}</b></div>`}
- </header>
- <div class="row"><button class="primary" onclick="openBook('${group}')">Hesap hareketleri</button>
- <button onclick="openBook('${group}',null,true)">Vadeli evraklar${n?' ('+n+')':''}</button></div>`;
- if(!capital)h+=`<div class="row"><button class="navy" onclick="startSale('sale')">Satış ekle</button><button class="gain" onclick="startSale('collection')">Tahsilat</button></div>`;
- return h+(capital?'':unitList())+P.map((name,i)=>{
-  const given=sum(capital?'capital':'received',i),share=(capital?total:collected)*W[i],diff=given-share;
-  const status=diff===0?'Dengede':money(Math.abs(diff))+(diff>0?' fazla':capital?' eksik':' alacak');
-  const tone=diff===0?'even':capital?(diff<0?'minus':'plus'):(diff>0?'minus':'even');
-  return `<section class="partner" style="--brand:${C[i]}">
-   <div class="split top"><h2>${name}</h2><b class="rate">%${W[i]*100}</b></div>
-   <div class="split middle"><span class="amount"><span class="meta">${capital?'Yatırılan':'Alınan'}</span><b>${money(given)}</b></span>
-   <span class="status ${tone}">${status}</span></div>
-   <div class="split lower"><span class="subvalue"><span class="meta">${capital?'Sermaye payı':'Hak ediş'}</span><b>${money(share)}</b></span>
-   <button class="primary" aria-label="${name} işlemler" onclick="openBook('${group}',${i})">İşlemler ${icon('next',17)}</button></div>
-  </section>`
- }).join('')+printButton()
+ const capital=group==='capital',n=dueCount(group);
+ return '<div class="mgOverview">'+mgHeader(capital?'SERMAYE YÖNETİMİ':'GAYRİMENKUL SATIŞLARI','home')+mgBalance(group)+
+ (capital?'<button class="gain wide" onclick="openBook(\'capital\',null,false,\'capital\')">＋ SERMAYE EKLE</button>':'<div class="mgActions"><button class="mgActionCapital" onclick="startSale(\'sale\')">＋ Satış Ekle</button><button class="mgActionSales" onclick="startSale(\'collection\')">＋ Tahsilat Ekle</button></div>')+
+ '<div class="mgActions"><button class="mgActionSales" onclick="openBook(\''+group+'\')">Hesap Hareketleri</button><button class="mgActionEvrak" onclick="openBook(\''+group+'\',null,true)">Vadeli Evraklar'+(n?' ('+n+')':'')+'</button></div>'+
+ (capital?'':mgCustomerList())+'<h2 class="mgSectionTitle">'+(capital?'Ortakların Sermayesi':'Ortakların Hak Edişleri')+' <small>Tutarlar TL</small></h2>'+mgPartnerCards(group)+printButton()+'</div>'
 }
 function openBook(group,partner=null,due=false,initialForm=null){
  page='book';book={group,partner,due,kind:'',q:'',from:'',to:'',filterOpen:false};
@@ -512,6 +638,9 @@ function bookHeader(){
  <h2>${partner===null?headings[group]:P[partner]}</h2>
  <div class="meta">${esc(site().name)}${partner===null?'':'<span class="printOnly"> · '+headings[group]+'</span>'}</div></header>`
 }
+function mgCapitalBookHeader(i){return '<header class="mgCapitalCariHeader"><button type="button" onclick="go(\'home\')" aria-label="Ana ekran">←</button><div><h2>'+esc(P[i])+'</h2><small>CARİ EKSTRE · %'+W[i]*100+'</small></div><button type="button" onclick="printBookAll()">PDF</button></header>'}
+function mgCapitalBookBalance(i){const total=sum('capital'),target=total*W[i],paid=sum('capital',i);return '<section class="mgBookSummary"><div class="mgBookTotal">Yatırılan sermaye <strong>'+money(paid)+'</strong></div>'+mgMetrics(target,paid,paid-target)+'<small style="color:#e1e9f1">Tutarlar TL · '+esc(site().name)+'</small></section>'}
+function mgRunningBalance(r){const rr=rows('capital',r.partner).filter(valid).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.id-b.id);return rr.filter(x=>String(x.date)<String(r.date)||(String(x.date)===String(r.date)&&x.id<=r.id)).reduce((v,x)=>v+x.amount,0)}
 function partnerOptions(i){return P.map((name,j)=>`<option value="${j}" ${i===j?'selected':''}>${name}</option>`).join('')}
 function choosePartner(value){
  book.partner=value===''?null:Number(value);selected=null;render()
@@ -522,7 +651,7 @@ function historyView(){
  const capital=group==='capital',n=dueCount(group,partner);
  const filters=kinds[group].filter(k=>!due||k!=='sale');
  const brand=partner===null?C[0]:C[partner];
- let h=bookHeader()+balancePanel()+`
+ let h=(capital&&partner!==null?mgCapitalBookHeader(partner):bookHeader())+(capital&&partner!==null&&!due?mgCapitalBookBalance(partner):balancePanel())+`
  <div class="row switch noprint" style="--brand:${brand}">
   <button class="${!due?'on':''}" aria-pressed="${!due}" onclick="switchTab(false)">Hesap hareketleri</button>
   <button class="${due?'on':''}" aria-pressed="${due}" onclick="switchTab(true)">Vadeli evraklar${n?' ('+n+')':''}</button>
@@ -536,7 +665,7 @@ function historyView(){
  ${capital?'':`<select aria-label="İşlem türü" onchange="book.kind=this.value;refreshList()"><option value="">Tüm işlemler</option>${filters.map(k=>`<option value="${k}" ${kind===k?'selected':''}>${names[k]}</option>`).join('')}</select>`}
  </div>
  
- <div id="ledger" class="stack">${ledger()}</div>${printButton()}`
+ <div id="ledger" class="stack">${ledger()}</div>${capital&&partner!==null?'':printButton()}`
 }
 function clearFilters(){book.kind=book.from=book.to=book.q='';book.filterOpen=false;selected=null;render()}
 function refreshList(){selected=null;document.getElementById('ledger').innerHTML=ledger()}
@@ -579,10 +708,10 @@ function selectEntry(id){const y=document.querySelector('.screenLedger')?.scroll
 function entry(r){
  const id=Number(r.id),marked=selected===id,desc=summaryText(r),evrak=r.kind==='Evrak';
  const note=r.status==='İade edildi'?'İade edildi':r.paid?'Tahsil edildi':r.due<today()?'Vadesi geçti':r.due===today()?'Vadesi bugün':'Bekliyor';
- return `<section class="entry" style="--brand:${C[r.partner]}">
+ return `<section class="entry ${r.status==='İade edildi'?'returned':''}" style="--brand:${C[r.partner]}">
   <label><input type="radio" name="record" ${marked?'checked':''} onchange="selectEntry(${id})">
   <span class="info"><span class="split"><b class="number">${money(r.amount)}</b><span class="meta">${esc(fmt(r.date))}</span></span>
-  <span class="desc">${esc(desc||names[r.type])}</span><span class="meta">${P[r.partner]} · ${names[r.type]}${r.type==='sale'?'':' · '+esc(r.kind)}</span></span></label>
+  <span class="desc">${esc(desc||names[r.type])}</span>${book.group==='capital'&&book.partner!==null&&!book.due?`<span class="mgRunning">Bakiye: ${money(mgRunningBalance(r))}</span>`:''}<span class="meta">${P[r.partner]} · ${names[r.type]}${r.type==='sale'?'':' · '+esc(r.kind)}</span></span></label>
   ${evrak?`<div class="split dueLine"><span>Vade ${esc(fmt(r.due))}</span>
   <span class="status ${r.paid?'plus':r.due<=today()?'minus':'even'}">${note}</span>
   ${(book.due||marked)?`<button class="${r.paid?'quiet':'gain'}" onclick="paid(${id})">${r.paid?'Geri al':'Tahsil edildi'}</button><button class="danger" onclick="returnInstrument(${id})">İade edildi</button>`:''}</div>`:''}
@@ -606,9 +735,22 @@ function paid(id){
  if(!confirm(r.paid?'Tahsilat geri alınsın mı?':'Evrak tahsil edildi olarak işaretlensin mi?'))return;
  const old={...r};r.paid=!r.paid;r.status=r.paid?'Tahsil edildi':'Bekliyor';if(!save())Object.assign(r,old);refreshList()
 }
+function mgChoice(form,button,field,value){form.elements[field].value=value;form.querySelectorAll('[data-choose="'+field+'"]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));if(field==='kind')toggleDue(form)}
+function mgCapitalForm(r,p,existing){
+ let h='<button class="quiet" onclick="showBook()">← Hesap hareketleri</button><header class="mgHeader"><div class="mgBrand"><strong>'+(existing?'SERMAYE DÜZELT':'SERMAYE EKLE')+'</strong><small>MELİH GROUP FİNANS</small></div></header>';
+ const ev=r.kind==='Evrak';
+ h+='<form class="tile mgCapitalForm" onsubmit="submitRecord(event,\'capital\')"><h2>Sermaye yatıran ortak</h2><input type="hidden" name="partner" value="'+p+'"><div class="mgChoiceList">'+P.map((n,i)=>book.partner!==null&&book.partner!==i?'':'<button type="button" class="mgChoice p'+i+'" data-choose="partner" aria-pressed="'+(p===i)+'" onclick="mgChoice(this.form,this,\'partner\',\''+i+'\')"><span>'+esc(n)+'</span><b>%'+W[i]*100+'</b><span class="mgCheck">✓</span></button>').join('')+'</div>'+
+ '<label>Sermayeyi teslim alan ortak<select name="capitalReceiver" required><option value="">Ortak seçin</option>'+P.map((n,i)=>'<option value="'+i+'" '+(String(r.capitalReceiver??'')===String(i)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>'+
+ '<h2>Sermaye türü</h2><input type="hidden" name="kind" value="'+(ev?'Evrak':'Nakit')+'"><div class="mgTypes"><button type="button" class="mgChoice cash" data-choose="kind" aria-pressed="'+!ev+'" onclick="mgChoice(this.form,this,\'kind\',\'Nakit\')"><span>NAKİT</span><span class="mgCheck">✓</span></button><button type="button" class="mgChoice paper" data-choose="kind" aria-pressed="'+ev+'" onclick="mgChoice(this.form,this,\'kind\',\'Evrak\')"><span>EVRAK</span><span class="mgCheck">✓</span></button></div>'+
+ '<label class="mgAmount">Sermaye Tutarı (TL)<input name="amount" inputmode="numeric" required placeholder="0" value="'+(r.amount?mgFmt(r.amount):'')+'" oninput="formatInput(this)"></label>'+
+ '<label>İşlem tarihi<input type="date" name="date" required value="'+esc(r.date||today())+'"></label>'+
+ '<label '+(ev?'':'hidden')+'>Evrak türü<select name="instrument"><option>Çek</option><option '+(r.instrument==='Senet'?'selected':'')+'>Senet</option></select></label><label '+(ev?'':'hidden')+'>Keşideci / borçlu<input name="issuer" value="'+esc(r.issuer)+'"></label><label '+(ev?'':'hidden')+'>Vade tarihi<input type="date" name="due" '+(ev?'required':'')+' value="'+esc(r.due)+'"></label>'+
+ '<label>Açıklama<input name="desc" value="'+esc(r.desc)+'"></label><div class="row"><button type="button" class="quiet" onclick="showBook()">Vazgeç</button><button class="mgCapSave" type="submit">'+(existing?'DÜZELT VE KAYDET':'SERMAYEYİ EKLE')+'</button></div></form>';return h
+}
 function formView(){
  const t=formKind,existing=edit===null?null:db.records.find(x=>x.id===edit&&x.site===db.active&&x.type===t);
  const r=existing||{},p=book.partner??r.partner??0,sales=rows('sale').filter(s=>book.unit===undefined||s.id===book.unit);
+ if(t==='capital')return mgCapitalForm(r,p,existing);
  let h=bookHeader();
  if(t==='collection'&&!sales.length)return h+'<section class="stack"><p>Önce bu şantiyeye bir satış ekle.</p><button class="primary" onclick="beginForm(\'sale\')">Satış ekle</button><button onclick="showBook()">Hesap hareketleri</button></section>';
  h+=`<form class="tile" style="--brand:${C[p]}" onsubmit="submitRecord(event,'${t}')">
@@ -660,13 +802,8 @@ function submitRecord(e,t){
  book.from=book.to=book.q='';book.filterOpen=false;
  showBook()
 }
-async function shareReceipt(){
- const el=document.getElementById('receiptDocument');if(!el)return;
- try{
- const c=el;
- const jpg=atob(c.toDataURL('image/jpeg',0.94).split(',')[1]);let pdf='%PDF-1.4\n',offsets=[0];function obj(n,v){offsets[n]=pdf.length;pdf+=n+' 0 obj\n'+v+'\nendobj\n'}obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');obj(4,'<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n'+jpg+'\nendstream');const cmd='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';obj(5,'<< /Length '+cmd.length+' >>\nstream\n'+cmd+'\nendstream');const x=pdf.length;pdf+='xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';const file=new File([Uint8Array.from(pdf,ch=>ch.charCodeAt(0))],'Tahsilat-Makbuzu.pdf',{type:'application/pdf'});await deliverPDF(file);
- }catch(e){if(e.name!=='AbortError')alert('PDF paylaşımı başarısız: '+e.message)}
-}
+let mgReceiptPDF=null;
+async function shareReceipt(){if(mgReceiptPDF)await deliverPDF(mgReceiptPDF)}
 function amountWords(n){
  const u=['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'],t=['','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan'],sc=['','bin','milyon','milyar','trilyon','katrilyon'];let a=[],i=0;
  while(n>0){let v=n%1000,h=Math.floor(v/100),q=Math.floor(v/10)%10,b=v%10;if(v)a.unshift((i===1&&v===1?'':[(h?(h===1?'yüz':u[h]+' yüz'):''),t[q],u[b]].filter(Boolean).join(' '))+(i?' '+sc[i]:''));n=Math.floor(n/1000);i++}return (a.join(' ').trim()||'sıfır').toLocaleUpperCase('tr-TR')
@@ -677,17 +814,10 @@ function receipt(){
  if(r.type==='capital'&&!['0','1','2'].includes(String(r.capitalReceiver))){if(confirm('Bu eski kayıtta teslim alan belirtilmemiş. Teslim alan ortağı şimdi seçin.'))beginForm(r.type,r.id);return;}
  const sale=rows('sale').find(x=>x.id===r.saleId),pending=r.kind==='Evrak'&&!r.paid&&r.status!=='Tahsil edildi',ev=r.kind==='Evrak',brand=C[r.partner],partner=P[r.partner],customer=r.type==='capital'?partner:r.type==='received'?'—':sale?.customer||'—';
  const note=r.type!=='collection'?(pending?'Belirtilen evrak teslim alınmıştır; henüz tahsil edilmemiştir.':r.type==='capital'?'Belirtilen sermaye tutarı teslim alınmıştır.':'Belirtilen tutar ilgili ortak tarafından teslim alınmıştır.'):r.status==='İade edildi'?'Bu evrak iade edilmiştir; tahsilat gerçekleşmemiştir.':pending?'Yukarıdaki evrak satış bedeline mahsuben teslim alınmıştır. Henüz tahsil edilmemiştir.':'Yukarıda belirtilen tutar, ilgili bağımsız bölümün satış bedeline mahsuben '+(ev?'evrak yoluyla':'nakden')+' tahsil edilmiştir.';
- app.innerHTML='<section class="stack" style="padding:0"><canvas id="receiptDocument" width="1240" height="1754" style="width:100%;height:auto;display:block;background:white"></canvas></section><button class="navy wide pdf" onclick="shareReceipt()">PDF Paylaş</button><button onclick="render()">Geri</button>';
- const c=document.getElementById('receiptDocument'),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1240,1754);
- function txt(v,x,y,size=34,bold=false,color='#111111',align='left',max=1060){g.font=(bold?'bold ':'')+size+'px Arial';g.fillStyle=color;g.textAlign=align;g.fillText(String(v),x,y,max)}
- function line(y,color='#dddddd',w=2){g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(80,y);g.lineTo(1160,y);g.stroke()}
- function wrap(v,x,y,max,size=34,bold=false,align='left'){g.font=(bold?'bold ':'')+size+'px Arial';let l='';for(const w of String(v).split(/\s+/)){if(l&&g.measureText(l+' '+w).width>max){txt(l,x,y,size,bold,'#111',align,max);y+=size*1.3;l=w}else l+=(l?' ':'')+w}if(l){txt(l,x,y,size,bold,'#111',align,max);y+=size*1.3}return y}
- txt(partner,620,90,60,true,brand,'center');g.fillStyle='#142337';g.fillRect(360,105,520,45);g.strokeStyle='#C5A15B';g.lineWidth=2;g.strokeRect(365,110,510,35);txt('MELİH GROUP FİNANS',620,135,25,true,'#EAC884','center',490);txt(pending?'EVRAK TESLİM MAKBUZU':'TAHSİLAT MAKBUZU',620,195,43,true,'#111','center');line(245,brand,5);
- const num=String(r.id);txt('Makbuz No: '+num.slice(-8),80,320,35,true);txt(fmt(r.date),1160,320,35,true,'#111','right');
- const fields=[['Şantiye',site().name],['Sayın',customer],[r.type==='collection'?'Bağımsız bölüm':'İşlem türü',r.type==='collection'?sale?.unit||'—':names[r.type]],['Ödeme şekli',ev?(r.instrument||'Evrak'):'Nakit']];if(ev)fields.push(['Keşideci / borçlu',r.issuer||'—'],['Vade',fmt(r.due)||'—']);
- let y=405;const step=ev?67:88;for(const [label,value] of fields){g.fillStyle=label==='Vade'?'#FFF3DB':'#E8EFF9';g.fillRect(80,y-42,1080,62);txt(label,80,y,33,true,'#111','left',490);txt(value,650,y,35,false,'#111','left',510);line(y+23);y+=step}
- y+=15;g.strokeStyle=brand;g.lineWidth=3;g.beginPath();g.roundRect(80,y,1080,260,15);g.fillStyle=pending?'#FFF3DB':'#E5F4EB';g.fill();g.stroke();txt(pending?'EVRAK TUTARI':'TAHSİL EDİLEN TUTAR',620,y+53,33,true,'#666','center');txt(money(r.amount),620,y+132,70,true,pending?'#95600D':'#14734E','center');const words=amountWords(r.amount).toLocaleLowerCase('tr-TR').split(' ').map(w=>w.charAt(0).toLocaleUpperCase('tr-TR')+w.slice(1)).join(' ');wrap('Yalnız '+words+' Türk Lirası',620,y+210,1000,39,true,'center');y+=315;
- y=wrap(note,80,y,1080,34,true);if(r.desc)y=wrap('Açıklama: '+r.desc,80,y+8,1080,28);line(Math.min(y+25,1400));const sy=Math.min(Math.max(y+90,1370),1460);txt('TESLİM EDEN',350,sy,38,true,'#111','center',500);txt('TESLİM ALAN',890,sy,38,true,'#111','center',500);txt(customer,350,sy+55,34,false,'#111','center',500);txt(r.type==='capital'?P[Number(r.capitalReceiver)]:partner,890,sy+55,34,false,'#111','center',500);txt('İmza',350,1650,32,false,'#666','center');txt('Kaşe / İmza',890,1650,32,false,'#666','center');line(1705,brand,3);scrollTo(0,0)
+ const doc=mgPdfPainter(pending?'EVRAK TESLİM MAKBUZU':'TAHSİLAT MAKBUZU',partner+' · MELİH GROUP FİNANS');doc.pair('Makbuz No',String(r.id).slice(-8));doc.pair('Tarih',fmt(r.date));doc.pair('Şantiye',site().name);doc.pair('Sayın',customer);doc.pair(r.type==='collection'?'Bağımsız bölüm':'İşlem türü',r.type==='collection'?sale?.unit||'—':names[r.type]);doc.pair('Ödeme şekli',ev?(r.instrument||'Evrak'):'Nakit');if(ev){doc.pair('Keşideci / borçlu',r.issuer||'—');doc.pair('Vade',fmt(r.due)||'—')}
+ doc.band(pending?'EVRAK TUTARI':'TAHSİL EDİLEN TUTAR',brand);doc.pair('Tutar',money(r.amount),pending?'Bekleyen':'Tahsilat');const words=amountWords(r.amount).toLocaleLowerCase('tr-TR').split(' ').map(w=>w.charAt(0).toLocaleUpperCase('tr-TR')+w.slice(1)).join(' ');doc.detail('Yalnız '+words+' Türk Lirası',true);doc.detail(note);if(r.desc)doc.detail('Açıklama: '+r.desc);doc.signatures('TESLİM EDEN / İmza','TESLİM ALAN / Kaşe - İmza',customer,r.type==='capital'?P[Number(r.capitalReceiver)]:partner);
+ mgReceiptPDF=mgMakePDF(doc.pages,'Tahsilat-Makbuzu.pdf');app.innerHTML='<section class="stack" id="receiptDocument" style="padding:0"></section><button class="navy wide pdf" onclick="shareReceipt()">PDF Paylaş</button><button onclick="render()">Geri</button>';const preview=document.getElementById('receiptDocument');doc.pages.forEach(c=>{c.style.cssText='width:100%;height:auto;display:block;background:white';preview.append(c)});scrollTo(0,0)
+
 }
 function sitesPage(){
  return banner()+`<section class="stack"><button onclick="go('home')">Ana ekran</button><h2>Şantiyeler</h2>${db.sites.map(s=>`<button class="${s.id===db.active?'navy':''}" onclick="selectSite(${Number(s.id)})">${s.id===db.active?'✓ ':''}${esc(s.name)}</button>`).join('')}
@@ -708,7 +838,7 @@ function siteAction(a){
  if(!save())db=JSON.parse(prev);render()
 }
 function settings(){
- return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler Firebase bulutuna kaydedilir. Yedek dosyası ayrıca indirilebilir.</p><span class="version" id="syncState" role="status">MELİH GROUP FİNANS V1.0 · R54</span></section>'
+ return banner()+'<section class="stack"><button onclick="go(\'home\')">Ana ekran</button><button onclick="go(\'sites\')">Şantiye yönetimi</button><h2>Ayarlar</h2><button class="primary" onclick="backup()">Yedekle</button><label>Yedekten geri yükle<input type="file" accept=".json,application/json" onchange="restore(this)"></label><p class="note">Veriler Firebase bulutuna kaydedilir. Yedek dosyası ayrıca indirilebilir.</p><span class="version" id="syncState" role="status">MELİH GROUP FİNANS V1.0 · R56</span></section>'
 }
 function backupName(label){const d=new Date();return label+'-'+new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,19).replace(/[T:]/g,'-')+'.json'}
 function backup(){
@@ -738,13 +868,13 @@ function render(){
  else if(page==='form')app.innerHTML=formView();else if(page==='delivery')app.innerHTML=deliveryView();
  else if(page==='sites')app.innerHTML=sitesPage();
  else if(page==='settings')app.innerHTML=settings();
- if(!app.querySelector('h1')&&['book','form','delivery'].includes(page))app.insertAdjacentHTML('afterbegin','<header class="screenBrand">MELİH GROUP FİNANS</header>');
- noteSync();if(page==='home')buildTimer=setTimeout(checkBuild,1000);
+ if(!app.querySelector('h1,.mgHeader,.mgCapitalCariHeader')&&['book','form','delivery'].includes(page))app.insertAdjacentHTML('afterbegin','<header class="screenBrand">MELİH GROUP FİNANS</header>');
+ noteSync();mgFitNumbers();if(page==='home')buildTimer=setTimeout(checkBuild,1000);
 }
 let timer;
 function idle(){clearTimeout(timer);timer=setTimeout(()=>{if(!cloudBusy&&cloudReady&&page!=='form'&&page!=='delivery')go('home')},600000)}
 ['click','input','touchstart'].forEach(e=>document.addEventListener(e,idle));
-idle();render();cloudStart();
+window.addEventListener('resize',mgFitNumbers);idle();render();cloudStart();
 if('serviceWorker'in navigator)navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>r.scope===new URL('./',location.href).href).map(r=>r.unregister()))).catch(()=>{});
 </script>
 </body>
