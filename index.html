@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <!-- Her yayında melih-build numarasını artırın. -->
-<meta name="melih-build" content="54">
+<meta name="melih-build" content="55">
 <title>MELİH GROUP FİNANS</title>
 <style>
 *{box-sizing:border-box}
@@ -348,10 +348,10 @@ function safeToUpdate(){
 }
 function applyBuild(){
  if(changingBuild||nextBuild<=buildNumber||!safeToUpdate())return;
- const target=new URL('./',location.href);target.searchParams.set('mg',String(nextBuild));
+ const target=new URL('./',location.href);target.searchParams.set('mg',String(nextBuild));target.searchParams.set('_update',String(Date.now()));
  try{
   const attempt=key+'-update-'+nextBuild;
-  if(Date.now()-Number(sessionStorage.getItem(attempt)||0)<120000)return;
+  if(Date.now()-Number(sessionStorage.getItem(attempt)||0)<30000)return;
   sessionStorage.setItem(attempt,String(Date.now()));
  }catch{return}
  changingBuild=true;
@@ -361,12 +361,12 @@ function applyBuild(){
 async function checkBuild(){
  if(!safeToUpdate()||checking||changingBuild)return;
  if(nextBuild>buildNumber){applyBuild();return}
- if(Date.now()-checkedAt<60000)return;
+ if(Date.now()-checkedAt<10000)return;
  checking=true;checkedAt=Date.now();
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
  try{
   const url=new URL('./index.html',location.href);
-  url.searchParams.set('check',String(Math.floor(Date.now()/60000)));
+  url.searchParams.set('check',String(Date.now()));
   const r=await fetch(url.href,{cache:'no-store',signal:controller.signal,redirect:'error'});
   if(!r.ok)return;
   const html=await r.text(),match=html.match(/<meta name="melih-build" content="([0-9]+)">/);
@@ -383,7 +383,8 @@ window.addEventListener('online',resumeCloud);
 window.addEventListener('offline',()=>{liveVerified=false;noteSync()});
 window.addEventListener('pageshow',resumeCloud);
 document.addEventListener('visibilitychange',resumeCloud);
-setInterval(checkBuild,300000);
+window.addEventListener('focus',resumeCloud);
+setInterval(checkBuild,15000);
 
 
 function save(){return cloudSave()}
